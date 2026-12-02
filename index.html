@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility review | 14 test pages</title>
+<style>
+:root { color-scheme: light; --ink: #14243b; --muted: #455a6e; --paper: #f4f7fa; --line: #cbd6df; --link: #00615c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 66rem; padding: clamp(1.2rem, 4vw, 3.5rem); margin: 0 auto; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; margin: 0 0 0.8rem; }
+h2 { font-size: 1.3rem; margin: 1.6rem 0 .75rem; }
+.intro { max-width: 65ch; margin: 0 0 1.2rem; color: var(--muted); }
+details { background: white; border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; }
+summary { cursor: pointer; color: var(--link); font-weight: 650; }
+details p:last-child { margin-bottom: 0; }
+ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: .8rem; list-style: none; margin: 0; padding: 0; }
+li { display: flex; align-items: flex-start; flex-direction: column; background: white; border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; }
+strong { font-size: 1.08rem; }
+li p { margin: .35rem 0 .75rem; flex: 1; color: var(--muted); font-size: .94rem; }
+.offline-preview { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
+.offline-preview[hidden] { display: none; }
+.offline-bar { display: flex; gap: 1rem; align-items: center; padding: .6rem 1rem; background: white; border-bottom: 1px solid var(--line); }
+.offline-bar button { font: inherit; color: var(--link); background: white; border: 1px solid var(--line); border-radius: .35rem; padding: .2rem .55rem; cursor: pointer; }
+.offline-preview iframe { width: 100%; height: 100%; border: 0; background: white; }
+a { color: var(--link); font-weight: 680; text-underline-offset: .17em; }
+:focus-visible { outline: 3px solid #08736c; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main id="review-index">
+<h1>Accessibility review</h1>
+<p class="intro">Choose a page to open the interactive demo. Follow its task using fictional information, then record your observations by page code.</p>
+<details>
+<summary>What to record</summary>
+<p>For each page, mark each item as <strong>pass</strong>, <strong>fail</strong>, <strong>not applicable</strong>, or <strong>uncertain</strong>. Include one specific observation for a failure or uncertainty.</p>
+<p>Check form labels, text alternatives for images, headings and structure, keyboard operation, visible focus, accessible names and ARIA states, text contrast, and task completion. Mark contrast as uncertain if you only judged it by eye.</p>
+<p>Return your judgments with the page code, your initials, and the date.</p>
+</details>
+<p><a href="review-criteria.html" lang="zh-Hans">查看中文评测标准</a></p>
+<h2>Test pages</h2>
+<ul>
+<li><strong>Login page</strong><p>Toggle password visibility and remember-me. Submit empty, then enter person@example.com and DemoPass123 and submit.</p><a href="Page-01.html" data-page="Page-01" target="_blank" rel="noopener">Open Page-01</a></li>
+<li><strong>Appointment booking page</strong><p>Select a service, future date and slot. Test submission with missing details, then enter fictional contact details and confirm.</p><a href="Page-02.html" data-page="Page-02" target="_blank" rel="noopener">Open Page-02</a></li>
+<li><strong>Survey form</strong><p>Submit with no rating. Select a rating and two topics, enter a comment and submit again.</p><a href="Page-03.html" data-page="Page-03" target="_blank" rel="noopener">Open Page-03</a></li>
+<li><strong>Checkout page</strong><p>Change delivery and verify the total. Submit empty, then fill the required fields using fictional details and place the order.</p><a href="Page-04.html" data-page="Page-04" target="_blank" rel="noopener">Open Page-04</a></li>
+<li><strong>Settings page</strong><p>Change the name, toggle a notification, switch theme, save and reset. Verify the visible theme and status.</p><a href="Page-05.html" data-page="Page-05" target="_blank" rel="noopener">Open Page-05</a></li>
+<li><strong>Login page</strong><p>Toggle password visibility and remember-me. Submit empty, then enter person@example.com and DemoPass123 and submit.</p><a href="Page-06.html" data-page="Page-06" target="_blank" rel="noopener">Open Page-06</a></li>
+<li><strong>Checkout page</strong><p>Change delivery and verify the total. Submit empty, then fill the required fields using fictional details and place the order.</p><a href="Page-07.html" data-page="Page-07" target="_blank" rel="noopener">Open Page-07</a></li>
+<li><strong>Checkout page</strong><p>Change delivery and verify the total. Submit empty, then fill the required fields using fictional details and place the order.</p><a href="Page-08.html" data-page="Page-08" target="_blank" rel="noopener">Open Page-08</a></li>
+<li><strong>Appointment booking page</strong><p>Select a service, future date and slot. Test submission with missing details, then enter fictional contact details and confirm.</p><a href="Page-09.html" data-page="Page-09" target="_blank" rel="noopener">Open Page-09</a></li>
+<li><strong>Settings page</strong><p>Change the name, toggle a notification, switch theme, save and reset. Verify the visible theme and status.</p><a href="Page-10.html" data-page="Page-10" target="_blank" rel="noopener">Open Page-10</a></li>
+<li><strong>Settings page</strong><p>Change the name, toggle a notification, switch theme, save and reset. Verify the visible theme and status.</p><a href="Page-11.html" data-page="Page-11" target="_blank" rel="noopener">Open Page-11</a></li>
+<li><strong>Login page</strong><p>Toggle password visibility and remember-me. Submit empty, then enter person@example.com and DemoPass123 and submit.</p><a href="Page-12.html" data-page="Page-12" target="_blank" rel="noopener">Open Page-12</a></li>
+<li><strong>Appointment booking page</strong><p>Select a service, future date and slot. Test submission with missing details, then enter fictional contact details and confirm.</p><a href="Page-13.html" data-page="Page-13" target="_blank" rel="noopener">Open Page-13</a></li>
+<li><strong>Survey form</strong><p>Submit with no rating. Select a rating and two topics, enter a comment and submit again.</p><a href="Page-14.html" data-page="Page-14" target="_blank" rel="noopener">Open Page-14</a></li>
+</ul>
+</main>
+</body>
+</html>

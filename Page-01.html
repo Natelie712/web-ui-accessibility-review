@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f5f1">
+<title>Member Login — Haven</title>
+<style>
+:root {
+--bg: #f6f5f1;
+--surface: #ffffff;
+--ink: #20251f;
+--muted: #858980;
+--green: #354e3c;
+--green-dark: #263c2d;
+--line: #e6e8e1;
+--accent: #e9eee6;
+--error: #bd4848;
+--radius: 18px;
+font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+margin: 0;
+min-height: 100vh;
+background: var(--bg);
+color: var(--ink);
+display: flex;
+flex-direction: column;
+}
+
+button, input { font: inherit; }
+
+.topbar {
+height: 82px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 clamp(24px, 7vw, 100px);
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 11px;
+text-decoration: none;
+color: var(--ink);
+font-family: Georgia, serif;
+font-size: 25px;
+letter-spacing: -.8px;
+}
+
+.brand-mark {
+width: 34px;
+height: 34px;
+border-radius: 50% 50% 50% 8px;
+background: var(--green);
+display: grid;
+place-items: center;
+color: white;
+font-family: Georgia, serif;
+font-size: 21px;
+transform: rotate(-8deg);
+}
+
+.brand-mark span { transform: rotate(8deg); }
+
+.top-note {
+font-size: 13px;
+color: var(--muted);
+}
+
+.top-note a {
+color: var(--green);
+text-decoration: none;
+font-weight: 650;
+margin-left: 5px;
+}
+
+main {
+flex: 1;
+display: grid;
+place-items: center;
+padding: 38px 24px 66px;
+}
+
+.layout {
+width: min(100%, 1040px);
+min-height: 610px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+background: var(--surface);
+border-radius: 25px;
+overflow: hidden;
+box-shadow: 0 18px 70px rgba(35, 46, 34, .07);
+}
+
+.visual {
+background: #344b3a;
+color: white;
+padding: 55px 48px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+position: relative;
+overflow: hidden;
+isolation: isolate;
+}
+
+.visual::before, .visual::after {
+content: "";
+position: absolute;
+z-index: -1;
+border: 1px solid rgba(255,255,255,.13);
+border-radius: 50%;
+}
+
+.visual::before {
+width: 490px;
+height: 490px;
+right: -190px;
+top: 110px;
+}
+
+.visual::after {
+width: 340px;
+height: 340px;
+right: -115px;
+top: 185px;
+}
+
+.visual-label {
+font-size: 11px;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+color: #c1d0c1;
+font-weight: 650;
+}
+
+.visual-content { margin-top: 70px; }
+
+.visual h2 {
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(38px, 4.2vw, 53px);
+font-weight: 400;
+line-height: 1.12;
+letter-spacing: -1.5px;
+margin: 0 0 20px;
+max-width: 400px;
+}
+
+.visual h2 em {
+color: #c5d5b9;
+font-weight: 400;
+}
+
+.visual-content p {
+font-size: 14px;
+line-height: 1.85;
+color: #d1d9d0;
+max-width: 320px;
+}
+
+.quote {
+margin-top: 55px;
+border-top: 1px solid rgba(255,255,255,.2);
+padding-top: 23px;
+max-width: 345px;
+}
+
+.quote p {
+font-family: Georgia, serif;
+font-size: 17px;
+line-height: 1.55;
+color: #f2f4ed;
+margin: 0 0 15px;
+}
+
+.quote small {
+color: #c0cfbd;
+font-size: 11px;
+letter-spacing: .8px;
+}
+
+.visual-bottom {
+font-size: 11px;
+color: #c1d0c1;
+letter-spacing: .5px;
+}
+
+.form-side {
+padding: 65px clamp(32px, 5vw, 66px);
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.eyebrow {
+color: #71806f;
+text-transform: uppercase;
+font-size: 10px;
+letter-spacing: 2px;
+font-weight: 750;
+margin-bottom: 17px;
+}
+
+h1 {
+font-family: Georgia, "Times New Roman", serif;
+font-size: 39px;
+font-weight: 400;
+letter-spacing: -1.1px;
+margin: 0 0 10px;
+}
+
+.intro {
+color: var(--muted);
+font-size: 13px;
+line-height: 1.7;
+margin: 0 0 36px;
+}
+
+.field { margin-bottom: 22px; }
+
+.field-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 9px;
+}
+
+label {
+font-size: 12px;
+font-weight: 650;
+color: #454c43;
+}
+
+.forgot {
+font-size: 11px;
+text-decoration: none;
+color: var(--green);
+font-weight: 650;
+}
+
+.input-wrap { position: relative; }
+
+input[type="email"], input[type="password"], input[type="text"] {
+width: 100%;
+height: 49px;
+border: 1px solid var(--line);
+background: #fdfdfb;
+border-radius: 9px;
+padding: 0 15px;
+outline: none;
+color: var(--ink);
+font-size: 13px;
+transition: border .2s, box-shadow .2s;
+}
+
+input::placeholder { color: #b0b4ab; }
+
+input:focus {
+border-color: #728a70;
+box-shadow: 0 0 0 3px rgba(82, 113, 78, .1);
+}
+
+input.invalid { border-color: var(--error); }
+
+.password-input { padding-right: 52px !important; }
+
+.toggle-password {
+position: absolute;
+right: 10px;
+top: 50%;
+transform: translateY(-50%);
+border: 0;
+background: transparent;
+color: #838b80;
+padding: 7px;
+cursor: pointer;
+font-size: 11px;
+font-weight: 650;
+}
+
+.toggle-password:hover { color: var(--green); }
+
+.field-error {
+display: none;
+font-size: 11px;
+color: var(--error);
+margin-top: 7px;
+}
+
+.field-error.show { display: block; }
+
+.options {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin: 1px 0 27px;
+}
+
+.remember {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+color: #70776d;
+font-size: 11px;
+cursor: pointer;
+user-select: none;
+}
+
+.remember input {
+accent-color: var(--green);
+width: 15px;
+height: 15px;
+margin: 0;
+cursor: pointer;
+}
+
+.submit {
+width: 100%;
+height: 51px;
+background: var(--green);
+color: white;
+border: 0;
+border-radius: 9px;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: .6px;
+cursor: pointer;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 10px;
+transition: background .2s, transform .2s;
+}
+
+.submit:hover { background: var(--green-dark); }
+.submit:active { transform: scale(.99); }
+.submit:focus-visible, a:focus-visible, button:focus-visible {
+outline: 3px solid #a9bba1;
+outline-offset: 3px;
+}
+
+.submit .arrow { font-size: 17px; font-weight: 400; }
+
+.status {
+display: none;
+padding: 13px 14px;
+border-radius: 9px;
+font-size: 12px;
+line-height: 1.6;
+margin-top: 16px;
+}
+
+.status.success {
+display: block;
+color: #345a3c;
+background: #edf5eb;
+border: 1px solid #d8e8d5;
+}
+
+.status.error {
+display: block;
+color: #a13d3d;
+background: #fff1f0;
+border: 1px solid #f2d7d4;
+}
+
+.divider {
+display: flex;
+align-items: center;
+gap: 13px;
+margin: 27px 0 21px;
+color: #a1a69d;
+font-size: 10px;
+}
+
+.divider::before, .divider::after {
+content: "";
+flex: 1;
+height: 1px;
+background: var(--line);
+}
+
+.signup {
+text-align: center;
+color: #81877d;
+font-size: 12px;
+}
+
+.signup a {
+color: var(--green);
+font-weight: 700;
+text-decoration: none;
+}
+
+footer {
+padding: 0 25px 25px;
+text-align: center;
+font-size: 10px;
+color: #a0a49b;
+}
+
+footer a { color: inherit; text-decoration: none; margin: 0 8px; }
+
+@media (max-width: 760px) {
+.topbar { height: 72px; padding: 0 22px; }
+.top-note { font-size: 11px; }
+main { padding: 20px 15px 42px; }
+.layout { grid-template-columns: 1fr; max-width: 470px; min-height: auto; }
+.visual { min-height: 235px; padding: 30px 30px 27px; }
+.visual-content { margin-top: 36px; }
+.visual h2 { font-size: 35px; max-width: 330px; }
+.visual-content p, .quote, .visual-bottom { display: none; }
+.visual::before { width: 320px; height: 320px; top: 40px; right: -130px; }
+.visual::after { width: 220px; height: 220px; top: 90px; right: -80px; }
+.form-side { padding: 39px 30px 42px; }
+h1 { font-size: 35px; }
+.intro { margin-bottom: 29px; }
+}
+
+@media (max-width: 380px) {
+.top-note { max-width: 140px; text-align: right; line-height: 1.5; }
+.form-side { padding-left: 23px; padding-right: 23px; }
+.visual { padding-left: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+scroll-behavior: auto !important;
+transition-duration: .01ms !important;
+}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a href="#" class="brand" aria-label="Haven home">
+<span class="brand-mark"><span>h</span></span>
+haven
+</a>
+<div class="top-note">New to Haven? <a href="#signup">Join the community</a></div>
+</header>
+
+<main>
+<section class="layout" aria-label="Member login">
+<aside class="visual">
+<div class="visual-label">A place to belong</div>
+<div class="visual-content">
+<h2>Make room for a <em>better everyday.</em></h2>
+<p>A thoughtful community for people who believe the best things in life are better when shared.</p>
+<div class="quote">
+<p>“Somewhere between connection and inspiration, I found my place.”</p>
+<small>— A HAVEN MEMBER</small>
+</div>
+</div>
+<div class="visual-bottom">LIVE WELL. CONNECT DEEPLY. &nbsp; © 2026 HAVEN</div>
+</aside>
+
+<div class="form-side">
+<div class="eyebrow">Welcome back</div>
+<h1>Sign in</h1>
+<p class="intro">It's good to have you here again.<br>Enter your details to access your account.</p>
+
+<form id="loginForm" novalidate>
+<div class="field">
+<div class="field-header">
+<label for="email">Email address</label>
+</div>
+<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="emailError">
+<div class="field-error" id="emailError" role="alert">Please enter a valid email address.</div>
+</div>
+
+<div class="field">
+<div class="field-header">
+<label for="password">Password</label>
+<a href="#forgot" class="forgot" id="forgotLink">Forgot password?</a>
+</div>
+<div class="input-wrap">
+<input class="password-input" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" aria-describedby="passwordError">
+<button type="button" class="toggle-password" id="togglePassword" aria-label="Show password" aria-pressed="false">Show</button>
+</div>
+<div class="field-error" id="passwordError" role="alert">Please enter your password.</div>
+</div>
+
+<div class="options">
+<label class="remember">
+<input type="checkbox" id="remember" name="remember">
+Remember me
+</label>
+</div>
+
+<button class="submit" type="submit">
+<span>Sign in to Haven</span>
+<span class="arrow" aria-hidden="true">→</span>
+</button>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</form>
+
+<div class="divider">OR</div>
+<div class="signup" id="signup">Don't have an account? <a href="#join" id="joinLink">Create one</a></div>
+</div>
+</section>
+</main>
+
+<footer>
+© 2026 Haven Community
+<a href="#privacy">Privacy</a>
+<a href="#terms">Terms</a>
+<a href="#help">Help center</a>
+</footer>
+
+<script>
+(() => {
+const form = document.getElementById('loginForm');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const remember = document.getElementById('remember');
+const toggle = document.getElementById('togglePassword');
+const status = document.getElementById('status');
+const emailError = document.getElementById('emailError');
+const passwordError = document.getElementById('passwordError');
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function setError(input, element, message) {
+input.classList.add('invalid');
+input.setAttribute('aria-invalid', 'true');
+element.textContent = message;
+element.classList.add('show');
+}
+
+function clearError(input, element) {
+input.classList.remove('invalid');
+input.removeAttribute('aria-invalid');
+element.classList.remove('show');
+}
+
+function clearStatus() {
+status.className = 'status';
+status.textContent = '';
+}
+
+email.addEventListener('input', () => {
+clearError(email, emailError);
+clearStatus();
+});
+
+password.addEventListener('input', () => {
+clearError(password, passwordError);
+clearStatus();
+});
+
+toggle.addEventListener('click', () => {
+const showing = password.type === 'password';
+password.type = showing ? 'text' : 'password';
+toggle.textContent = showing ? 'Hide' : 'Show';
+toggle.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+toggle.setAttribute('aria-pressed', String(showing));
+password.focus();
+});
+
+form.addEventListener('submit', (event) => {
+event.preventDefault();
+clearStatus();
+
+const emailValue = email.value.trim();
+const passwordValue = password.value;
+let valid = true;
+
+if (!emailValue) {
+setError(email, emailError, 'Please enter your email address.');
+valid = false;
+} else if (!emailPattern.test(emailValue)) {
+setError(email, emailError, 'Please enter a valid email address.');
+valid = false;
+} else {
+clearError(email, emailError);
+}
+
+if (!passwordValue) {
+setError(password, passwordError, 'Please enter your password.');
+valid = false;
+} else if (passwordValue.length < 6) {
+setError(password, passwordError, 'Password must be at least 6 characters.');
+valid = false;
+} else {
+clearError(password, passwordError);
+}
+
+if (!valid) {
+status.className = 'status error';
+status.textContent = 'Please check the highlighted fields and try again.';
+const firstInvalid = form.querySelector('[aria-invalid="true"]');
+if (firstInvalid) firstInvalid.focus();
+return;
+}
+
+// Fictional demo only: no credentials are transmitted or stored.
+status.className = 'status success';
+status.textContent = '✓ Welcome back! Your demo sign-in was successful. You are now signed in to the Haven preview.';
+form.querySelector('.submit span:first-child').textContent = 'Signed in successfully';
+form.querySelector('.submit .arrow').textContent = '✓';
+form.querySelector('.submit').style.background = '#496b4d';
+});
+
+document.getElementById('forgotLink').addEventListener('click', (event) => {
+event.preventDefault();
+clearStatus();
+status.className = 'status';
+status.textContent = 'Password recovery is a demo feature and is not connected to an account service.';
+status.style.display = 'block';
+});
+
+['joinLink'].forEach(id => {
+document.getElementById(id).addEventListener('click', event => {
+event.preventDefault();
+clearStatus();
+status.className = 'status';
+status.textContent = 'Welcome to Haven! Account registration is not enabled in this demo.';
+status.style.display = 'block';
+});
+});
+})();
+</script>
+</body>
+</html>

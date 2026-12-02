@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8fc">
+<title>Clarity — Book an Advising Session</title>
+<style>
+:root {
+  --ink:#202b43;
+  --muted:#78839a;
+  --primary:#5c65d8;
+  --primary-dark:#484fc0;
+  --lavender:#eeefff;
+  --border:#e8eaf1;
+  --surface:#ffffff;
+  --bg:#f6f7fb;
+  --green:#23966d;
+  --shadow:0 12px 40px rgba(37,48,83,.065);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  height:72px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(calc((100% - 1120px)/2),24px);
+}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.7px}
+.brand-icon{
+  width:35px;height:35px;border-radius:11px;
+  background:var(--primary);color:#fff;
+  display:grid;place-items:center;font-size:20px;
+}
+.top-right{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:13px}
+.support{display:flex;align-items:center;gap:7px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#e9eaff;color:#545cc8;display:grid;place-items:center;font-weight:700}
+main{max-width:1120px;margin:46px auto 70px;padding:0 24px}
+.intro{margin-bottom:29px}
+.eyebrow{color:var(--primary);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:34px;letter-spacing:-1.2px;margin:0 0 10px;font-weight:750}
+.intro p{color:var(--muted);font-size:15px;margin:0;line-height:1.7}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:25px;align-items:start}
+.card{background:#fff;border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow)}
+.form-card{padding:29px 31px}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.step-number{width:29px;height:29px;border-radius:9px;background:var(--lavender);color:var(--primary);display:grid;place-items:center;font-weight:750}
+.step h2{font-size:16px;margin:0;font-weight:700}
+.step-caption{font-size:12px;color:var(--muted);margin-left:auto}
+.section{margin-bottom:30px}
+.section-title{font-size:13px;font-weight:700;margin:0 0 13px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.service{
+  border:1px solid var(--border);border-radius:11px;padding:15px 12px;
+  text-align:left;background:#fff;transition:.18s;min-height:111px;color:var(--ink);
+}
+.service:hover{border-color:#a8abf1;background:#fafaff}
+.service.selected{border:1.5px solid var(--primary);background:#f5f5ff;box-shadow:0 0 0 2px rgba(92,101,216,.07)}
+.service-icon{font-size:21px;margin-bottom:11px}
+.service-name{font-size:12px;font-weight:750;display:block;margin-bottom:5px}
+.service-detail{font-size:11px;color:var(--muted);line-height:1.4}
+.field-label{font-size:12px;font-weight:700;display:block;margin-bottom:9px}
+input{
+  width:100%;height:43px;border:1px solid var(--border);border-radius:8px;
+  background:#fff;padding:0 12px;color:var(--ink);outline:none;transition:.2s;
+}
+input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(92,101,216,.1)}
+input::placeholder{color:#aab1c0}
+.date-wrap{position:relative}
+.date-wrap input{max-width:240px}
+.calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.month{font-weight:700;font-size:13px}
+.month-actions{display:flex;gap:7px}
+.month-actions button{border:1px solid var(--border);background:#fff;border-radius:7px;width:29px;height:29px;color:var(--ink)}
+.month-actions button:disabled{opacity:.3;cursor:not-allowed}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day-name{text-align:center;color:var(--muted);font-size:10px;font-weight:700;padding:5px 0 9px}
+.day{
+  height:39px;border:1px solid transparent;border-radius:8px;background:#fff;
+  color:var(--ink);font-size:12px;position:relative;
+}
+.day.available:hover{border-color:#a9aaf1;background:#f8f8ff}
+.day.selected{background:var(--primary);color:#fff;font-weight:750}
+.day:disabled{color:#cbd0db;cursor:not-allowed}
+.day.today:not(.selected)::after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--primary)}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.slot{
+  height:39px;border:1px solid var(--border);border-radius:8px;
+  background:#fff;color:#47516a;font-size:12px;font-weight:600;transition:.15s;
+}
+.slot:hover{border-color:var(--primary);color:var(--primary)}
+.slot.selected{background:var(--primary);border-color:var(--primary);color:white}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.no-slots{color:var(--muted);font-size:12px;grid-column:1/-1;padding:12px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:12px;font-weight:700;display:block;margin-bottom:8px}
+.hint{font-size:11px;color:var(--muted);margin-top:6px}
+.continue{
+  width:100%;height:48px;border:0;border-radius:9px;
+  color:#fff;background:var(--primary);font-weight:700;
+  transition:.2s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.continue:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.continue:disabled{background:#b7bad9;cursor:not-allowed;transform:none}
+.sidebar{display:flex;flex-direction:column;gap:17px}
+.summary{padding:23px 22px}
+.summary h3{font-size:15px;margin:0 0 20px}
+.summary-service{background:#f6f6ff;padding:14px;border-radius:10px;display:flex;gap:11px;align-items:center;margin-bottom:19px}
+.summary-icon{font-size:23px}
+.summary-service strong{font-size:12px;display:block;margin-bottom:4px}
+.summary-service span{font-size:11px;color:var(--muted)}
+.summary-row{display:flex;gap:10px;margin-bottom:16px;align-items:flex-start}
+.summary-row:last-child{margin-bottom:0}
+.summary-row svg{flex-shrink:0;color:var(--primary);margin-top:1px}
+.summary-row div{min-width:0}
+.summary-row small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.summary-row strong{font-size:12px;font-weight:650;line-height:1.4}
+.summary-empty{color:#a2aabb}
+.divider{height:1px;background:var(--border);margin:18px 0}
+.trust{padding:19px 20px}
+.trust-title{font-weight:700;font-size:12px;margin-bottom:13px}
+.trust-item{display:flex;align-items:center;gap:9px;color:#657089;font-size:11px;margin:11px 0}
+.trust-item span{color:var(--green);font-size:15px}
+.help{background:#f0f1ff;border-radius:11px;padding:17px 18px}
+.help strong{font-size:12px;display:block;margin-bottom:7px}
+.help p{font-size:11px;line-height:1.6;color:#747b9b;margin:0 0 9px}
+.help a{color:var(--primary);font-weight:700;font-size:11px;text-decoration:none}
+.footer{margin-top:28px;text-align:center;color:#a1a8b7;font-size:11px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(25,32,55,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:17px;padding:35px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 80px #18204444;animation:appear .22s ease}
+@keyframes appear{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+.success-icon{width:58px;height:58px;border-radius:50%;background:#e5f6ee;color:var(--green);display:grid;place-items:center;font-size:27px;margin:0 auto 19px}
+.modal h2{font-size:22px;margin:0 0 9px;letter-spacing:-.5px}
+.modal>p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 21px}
+.confirm-details{text-align:left;background:#f7f8fc;border-radius:10px;padding:17px;margin-bottom:22px}
+.confirm-details div{display:flex;justify-content:space-between;gap:12px;margin:9px 0;font-size:12px}
+.confirm-details span{color:var(--muted)}
+.confirm-details strong{text-align:right}
+.modal .continue{margin:0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#25304b;color:#fff;border-radius:8px;padding:12px 18px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:10}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){
+  main{margin-top:33px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:grid;grid-template-columns:1fr 1fr}
+  .summary{grid-row:span 2}
+}
+@media(max-width:560px){
+  .topbar{height:62px;padding:0 18px}
+  .top-right{gap:10px}
+  .support{font-size:0}
+  main{padding:0 14px;margin-top:28px}
+  h1{font-size:28px}
+  .intro p{font-size:13px}
+  .form-card{padding:22px 17px}
+  .services{grid-template-columns:1fr}
+  .service{min-height:76px;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:8px;padding:11px}
+  .service-icon{grid-row:span 2;margin:0}
+  .service-name{margin:0}
+  .service-detail{align-self:start}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .sidebar{display:flex}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:auto}
+  .step-caption{font-size:10px}
+  .calendar{gap:3px}
+  .day{height:36px}
+  .modal{padding:27px 21px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon">✳</div> clarity<span style="color:var(--primary)">.</span></div>
+  <div class="top-right">
+    <div class="support">☏ &nbsp; Need help?</div>
+    <div class="avatar">C</div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="eyebrow">Your next chapter starts here</div>
+    <h1>Book an advising session</h1>
+    <p>Make time for what matters. Choose a session that works for you<br class="desktop-break"> and let's make a plan together.</p>
+  </div>
+
+  <div class="layout">
+    <section class="card form-card">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h2>Choose your session</h2>
+        <span class="step-caption">Select a service</span>
+      </div>
+      <div class="section">
+        <div class="services" id="services">
+          <button class="service selected" data-service="Academic Planning" data-duration="45 min" data-icon="📚">
+            <span class="service-icon">📚</span>
+            <span class="service-name">Academic Planning</span>
+            <span class="service-detail">Goals, courses & study plans</span>
+          </button>
+          <button class="service" data-service="Career Guidance" data-duration="30 min" data-icon="🚀">
+            <span class="service-icon">🚀</span>
+            <span class="service-name">Career Guidance</span>
+            <span class="service-detail">Explore paths & opportunities</span>
+          </button>
+          <button class="service" data-service="Personal Coaching" data-duration="60 min" data-icon="🌱">
+            <span class="service-icon">🌱</span>
+            <span class="service-name">Personal Coaching</span>
+            <span class="service-detail">Growth, balance & motivation</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h2>Pick a date & time</h2>
+        <span class="step-caption">Your preferred slot</span>
+      </div>
+      <div class="section">
+        <div class="calendar-heading">
+          <div class="month" id="monthLabel"></div>
+          <div class="month-actions">
+            <button id="prevMonth" aria-label="Previous month">‹</button>
+            <button id="nextMonth" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </div>
+
+      <div class="section">
+        <div class="field-label">Available time slots <span style="font-weight:400;color:var(--muted)" id="timezone">(Mountain Time)</span></div>
+        <div class="time-grid" id="timeGrid">
+          <div class="no-slots">Choose a date to see available times.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h2>Your contact details</h2>
+        <span class="step-caption">Almost there!</span>
+      </div>
+      <div class="section form-grid">
+        <div class="form-group full">
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="e.g. Jordan Taylor" autocomplete="name" required maxlength="100">
+        </div>
+        <div class="form-group full">
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="150">
+          <div class="hint">Your appointment details will be associated with this address in this demo.</div>
+        </div>
+      </div>
+      <button class="continue" id="bookBtn" disabled>Confirm appointment <span>→</span></button>
+      <div class="hint" style="text-align:center;margin-top:11px">No payment required · Free advising session</div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card summary">
+        <h3>Your appointment</h3>
+        <div class="summary-service">
+          <div class="summary-icon" id="summaryIcon">📚</div>
+          <div>
+            <strong id="summaryService">Academic Planning</strong>
+            <span id="summaryDuration">45 minute session</span>
+          </div>
+        </div>
+        <div class="summary-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <div><small>DATE</small><strong id="summaryDate" class="summary-empty">Not selected yet</strong></div>
+        </div>
+        <div class="summary-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><small>TIME</small><strong id="summaryTime" class="summary-empty">Not selected yet</strong></div>
+        </div>
+        <div class="summary-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><video x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
+          <div><small>LOCATION</small><strong>Online · Video call</strong></div>
+        </div>
+        <div class="divider"></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px">
+          <span style="color:var(--muted)">Session fee</span><strong style="color:var(--green)">Free</strong>
+        </div>
+      </div>
+      <div class="card trust">
+        <div class="trust-title">A little peace of mind</div>
+        <div class="trust-item"><span>✓</span> Friendly, expert advisors</div>
+        <div class="trust-item"><span>✓</span> Flexible scheduling</div>
+        <div class="trust-item"><span>✓</span> Private one-on-one sessions</div>
+        <div class="trust-item"><span>✓</span> No commitment required</div>
+      </div>
+      <div class="help">
+        <strong>Not sure where to start?</strong>
+        <p>That's completely okay. We're here to help you find the right direction.</p>
+        <a href="mailto:hello@example.com">Talk to our team →</a>
+      </div>
+    </aside>
+  </div>
+  <div class="footer">© 2026 Clarity Advising · Made for your next step.</div>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="success-icon">✓</div>
+    <h2 id="modalTitle">You're all booked!</h2>
+    <p>Your advising session has been successfully reserved in this demo. Here's a quick recap.</p>
+    <div class="confirm-details">
+      <div><span>Confirmation</span><strong id="confirmId"></strong></div>
+      <div><span>Service</span><strong id="confirmService"></strong></div>
+      <div><span>Date</span><strong id="confirmDate"></strong></div>
+      <div><span>Time</span><strong id="confirmTime"></strong></div>
+      <div><span>Duration</span><strong id="confirmDuration"></strong></div>
+      <div><span>Name</span><strong id="confirmName"></strong></div>
+      <div><span>Email</span><strong id="confirmEmail"></strong></div>
+      <div><span>Location</span><strong>Online</strong></div>
+    </div>
+    <button class="continue" id="doneBtn">Done, thank you! ✓</button>
+    <p style="font-size:10px;margin:13px 0 0">Demo confirmation only. No actual booking or email has been sent.</p>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const now = new Date();
+  const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let monthDate = new Date(today.getFullYear(),today.getMonth(),1);
+  let selectedDate = null;
+  let selectedTime = null;
+  let service = {name:"Academic Planning",duration:"45 min",icon:"📚"};
+
+  const times = ["9:00 AM","9:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM","1:00 PM","1:30 PM","2:00 PM","2:30 PM","3:00 PM","3:30 PM"];
+  const weekdays = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const fullMonths = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function dateKey(d){
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function dateText(d){
+    return d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  }
+  function renderCalendar(){
+    const y=monthDate.getFullYear(),m=monthDate.getMonth();
+    $("monthLabel").textContent=fullMonths[m]+" "+y;
+    $("prevMonth").disabled=y===today.getFullYear()&&m===today.getMonth();
+    $("calendar").innerHTML="";
+    weekdays.forEach(d=>{
+      const el=document.createElement("div");
+      el.className="day-name";el.textContent=d;$("calendar").appendChild(el);
+    });
+    const offset=new Date(y,m,1).getDay();
+    const count=new Date(y,m+1,0).getDate();
+    for(let i=0;i<offset;i++){
+      const blank=document.createElement("div");
+      $("calendar").appendChild(blank);
+    }
+    for(let day=1;day<=count;day++){
+      const date=new Date(y,m,day);
+      const key=dateKey(date);
+      const disabled=date<today || date.getDay()===0 || date.getDay()===6;
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="day"+(disabled?"":" available")+(key===dateKey(today)?" today":"")+(selectedDate&&key===dateKey(selectedDate)?" selected":"");
+      btn.textContent=day;
+      btn.disabled=disabled;
+      btn.setAttribute("aria-label",dateText(date));
+      if(!disabled)btn.addEventListener("click",()=>chooseDate(date));
+      $("calendar").appendChild(btn);
+    }
+  }
+  function renderTimes(){
+    const grid=$("timeGrid");
+    grid.innerHTML="";
+    if(!selectedDate){
+      grid.innerHTML='<div class="no-slots">Choose a date to see available times.</div>';
+      return;
+    }
+    const daySeed=selectedDate.getDate()+selectedDate.getMonth();
+    let available=0;
+    times.forEach((time,i)=>{
+      const unavailable=(daySeed+i*3)%11===0;
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="slot"+(selectedTime===time?" selected":"");
+      btn.textContent=time;
+      btn.disabled=unavailable;
+      if(!unavailable)available++;
+      btn.addEventListener("click",()=>{
+        selectedTime=time;
+        renderTimes();
+        updateSummary();
+        validate();
+      });
+      grid.appendChild(btn);
+    });
+    if(available===0)grid.innerHTML='<div class="no-slots">No available times. Please choose another date.</div>';
+  }
+  function chooseDate(date){
+    selectedDate=new Date(date);
+    selectedTime=null;
+    renderCalendar();
+    renderTimes();
+    updateSummary();
+    validate();
+  }
+  function updateSummary(){
+    $("summaryIcon").textContent=service.icon;
+    $("summaryService").textContent=service.name;
+    $("summaryDuration").textContent=service.duration+" session";
+    $("summaryDate").textContent=selectedDate?dateText(selectedDate):"Not selected yet";
+    $("summaryTime").textContent=selectedTime?selectedTime+" (MT)":"Not selected yet";
+    $("summaryDate").classList.toggle("summary-empty",!selectedDate);
+    $("summaryTime").classList.toggle("summary-empty",!selectedTime);
+  }
+  function validate(){
+    const name=$("name").value.trim();
+    const email=$("email").value.trim();
+    $("bookBtn").disabled=!(name.length>=2&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&selectedDate&&selectedTime);
+  }
+  document.querySelectorAll(".service").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll(".service").forEach(b=>b.classList.remove("selected"));
+      btn.classList.add("selected");
+      service={name:btn.dataset.service,duration:btn.dataset.duration,icon:btn.dataset.icon};
+      updateSummary();
+    });
+  });
+  $("prevMonth").addEventListener("click",()=>{
+    if(monthDate.getFullYear()>today.getFullYear()||monthDate.getMonth()>today.getMonth()){
+      monthDate.setMonth(monthDate.getMonth()-1);renderCalendar();
+    }
+  });
+  $("nextMonth").addEventListener("click",()=>{
+    monthDate.setMonth(monthDate.getMonth()+1);renderCalendar();
+  });
+  $("name").addEventListener("input",validate);
+  $("email").addEventListener("input",validate);
+
+  function toast(message){
+    $("toast").textContent=message;
+    $("toast").classList.add("show");
+    setTimeout(()=>$("toast").classList.remove("show"),2600);
+  }
+  $("bookBtn").addEventListener("click",()=>{
+    if($("bookBtn").disabled)return;
+    $("confirmId").textContent="CL-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    $("confirmService").textContent=service.name;
+    $("confirmDate").textContent=dateText(selectedDate);
+    $("confirmTime").textContent=selectedTime+" (Mountain Time)";
+    $("confirmDuration").textContent=service.duration;
+    $("confirmName").textContent=$("name").value.trim();
+    $("confirmEmail").textContent=$("email").value.trim();
+    $("modalBackdrop").classList.add("open");
+    $("doneBtn").focus();
+  });
+  function closeModal(){
+    $("modalBackdrop").classList.remove("open");
+    toast("Your demo appointment has been confirmed!");
+  }
+  $("doneBtn").addEventListener("click",closeModal);
+  $("modalBackdrop").addEventListener("click",e=>{
+    if(e.target===$("modalBackdrop"))closeModal();
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape")$("modalBackdrop").classList.remove("open");
+  });
+
+  renderCalendar();
+  updateSummary();
+  validate();
+})();
+</script>
+</body>
+</html>

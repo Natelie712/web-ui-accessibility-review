@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Checkout — North & Pine</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f7f4;
+      --surface: #fff;
+      --ink: #252a25;
+      --muted: #70776f;
+      --line: #e6e7e1;
+      --green: #315c46;
+      --green-dark: #244735;
+      --soft-green: #edf3ed;
+      --error: #b42318;
+      --radius: 14px;
+      --shadow: 0 8px 30px rgba(30,40,30,.045);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    :focus-visible {
+      outline: 3px solid #c18c42;
+      outline-offset: 3px;
+    }
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(5%, calc((100% - 1160px)/2));
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: -.8px;
+      text-decoration: none;
+    }
+    .brand span { color: #79917a; }
+    .secure {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .secure svg { width: 17px; height: 17px; }
+    main {
+      max-width: 1120px;
+      padding: 42px 24px 80px;
+      margin: auto;
+    }
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+    .breadcrumb strong { color: var(--green); }
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 5vw, 43px);
+      letter-spacing: -1.2px;
+      margin: 0 0 8px;
+    }
+    .intro { color: var(--muted); margin: 0 0 34px; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 365px;
+      align-items: start;
+      gap: 28px;
+    }
+    .left { display: grid; gap: 20px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .step {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      background: var(--soft-green);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px 15px;
+    }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+    .optional { color: var(--muted); font-weight: 400; }
+    input, select {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #d8dcd5;
+      border-radius: 7px;
+      outline-offset: 2px;
+    }
+    input::placeholder { color: #969b94; }
+    input[aria-invalid="true"], select[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+    .error {
+      display: none;
+      color: var(--error);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+    .error.visible { display: block; }
+    .delivery-options { display: grid; gap: 12px; }
+    .delivery-option {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid #dfe2dc;
+      border-radius: 9px;
+      padding: 15px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .delivery-option:has(input:checked) {
+      border: 1.5px solid var(--green);
+      background: #f4f7f3;
+    }
+    .delivery-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .delivery-info { flex: 1; }
+    .delivery-name { font-weight: 650; font-size: 13px; }
+    .delivery-desc { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .delivery-price { font-weight: 650; white-space: nowrap; }
+    .summary { position: sticky; top: 20px; }
+    .summary h2 { margin-bottom: 23px; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 13px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 19px;
+    }
+    .product-art {
+      width: 76px;
+      height: 85px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .product-art svg { width: 65px; height: 72px; }
+    .art-1 { background: #e9e4d9; }
+    .art-2 { background: #e4e8df; }
+    .product-name { font-weight: 650; font-size: 13px; }
+    .product-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .product-price { font-size: 13px; font-weight: 650; white-space: nowrap; }
+    .qty { font-size: 11px; color: var(--muted); margin-top: 5px; }
+    .summary-lines { display: grid; gap: 12px; }
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #60665f;
+      font-size: 12px;
+    }
+    .sum-line strong { color: var(--ink); font-weight: 600; }
+    .sum-line.total {
+      border-top: 1px solid var(--line);
+      margin-top: 6px;
+      padding-top: 17px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .sum-line.total strong { font-size: 23px; }
+    .tax-note { font-size: 10px; color: var(--muted); text-align: right; margin-top: -5px; }
+    .checkout-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      height: 52px;
+      font-weight: 650;
+      margin-top: 22px;
+      transition: background .2s, transform .2s;
+    }
+    .checkout-btn:hover { background: var(--green-dark); }
+    .checkout-btn:active { transform: scale(.99); }
+    .checkout-btn:disabled { opacity: .7; cursor: wait; }
+    .fine-print {
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+      margin: 12px 5px 0;
+    }
+    .trust {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 21px;
+    }
+    .trust span { display: flex; align-items: center; gap: 5px; }
+    .notice {
+      border-radius: 8px;
+      background: var(--soft-green);
+      padding: 13px;
+      margin-top: 20px;
+      font-size: 11px;
+      color: #3e5946;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 23px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .confirmation {
+      display: none;
+      max-width: 570px;
+      margin: 40px auto;
+      background: white;
+      padding: 42px;
+      text-align: center;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .confirmation.visible { display: block; }
+    .success-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--soft-green);
+      color: var(--green);
+      margin: 0 auto 20px;
+    }
+    .success-icon svg { width: 31px; height: 31px; }
+    .confirmation h2 { font-size: 31px; margin-bottom: 10px; }
+    .confirmation p { color: var(--muted); }
+    .order-number {
+      padding: 14px;
+      border: 1px dashed #b8c7b8;
+      background: #f6f8f5;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+    .order-number strong { display: block; font-size: 17px; color: var(--green); }
+    .confirmation-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: left;
+      gap: 12px;
+      margin: 20px 0;
+      font-size: 12px;
+    }
+    .confirmation-details div { background: #f8f8f5; padding: 12px; border-radius: 7px; }
+    .confirmation-details small { display: block; color: var(--muted); }
+    .confirmation-details strong { display: block; margin-top: 4px; }
+    .back-btn {
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--green);
+      color: var(--green);
+      background: white;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .back-btn:hover { background: var(--soft-green); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      .summary { position: static; }
+      main { padding-top: 28px; }
+    }
+    @media (max-width: 480px) {
+      .topbar { height: 62px; padding: 0 19px; }
+      .brand { font-size: 22px; }
+      main { padding: 25px 15px 55px; }
+      .panel { padding: 19px 16px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .confirmation { padding: 29px 19px; margin: 25px 0; }
+      .secure { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#checkout" aria-label="North and Pine home">north <span>&</span> pine.</a>
+    <div class="secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        <path d="M12 14v3"></path>
+      </svg>
+      Secure checkout
+    </div>
+  </header>
+
+  <main id="checkout">
+    <div id="checkoutContent">
+      <div class="breadcrumb" aria-label="Checkout progress">
+        Cart <span aria-hidden="true">/</span> <strong>Checkout</strong> <span aria-hidden="true">/</span> Confirmation
+      </div>
+      <h1>Almost yours.</h1>
+      <p class="intro">A few details and these thoughtfully made pieces are on their way.</p>
+
+      <form id="checkoutForm" novalidate>
+        <div class="layout">
+          <div class="left">
+            <section class="panel" aria-labelledby="contactHeading">
+              <div class="section-heading">
+                <span class="step" aria-hidden="true">01</span>
+                <h2 id="contactHeading">Contact information</h2>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="firstName">First name</label>
+                  <input id="firstName" name="firstName" autocomplete="given-name" placeholder="Jane" required>
+                  <span class="error" id="firstNameError">Please enter your first name.</span>
+                </div>
+                <div class="field">
+                  <label for="lastName">Last name</label>
+                  <input id="lastName" name="lastName" autocomplete="family-name" placeholder="Smith" required>
+                  <span class="error" id="lastNameError">Please enter your last name.</span>
+                </div>
+                <div class="field full">
+                  <label for="email">Email address</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required>
+                  <span class="error" id="emailError">Please enter a valid email address.</span>
+                </div>
+                <div class="field full">
+                  <label for="phone">Phone number <span class="optional">(optional)</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000">
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="shippingHeading">
+              <div class="section-heading">
+                <span class="step" aria-hidden="true">02</span>
+                <h2 id="shippingHeading">Shipping address</h2>
+              </div>
+              <div class="field-grid">
+                <div class="field full">
+                  <label for="address">Street address</label>
+                  <input id="address" name="address" autocomplete="shipping address-line1" placeholder="123 Willow Street" required>
+                  <span class="error" id="addressError">Please enter your street address.</span>
+                </div>
+                <div class="field full">
+                  <label for="apartment">Apartment, suite, etc. <span class="optional">(optional)</span></label>
+                  <input id="apartment" name="apartment" autocomplete="shipping address-line2" placeholder="Apartment 4B">
+                </div>
+                <div class="field">
+                  <label for="city">City</label>
+                  <input id="city" name="city" autocomplete="shipping address-level2" placeholder="Portland" required>
+                  <span class="error" id="cityError">Please enter your city.</span>
+                </div>
+                <div class="field">
+                  <label for="state">State / Province</label>
+                  <input id="state" name="state" autocomplete="shipping address-level1" placeholder="Oregon" required>
+                  <span class="error" id="stateError">Please enter your state or province.</span>
+                </div>
+                <div class="field">
+                  <label for="zip">ZIP / Postal code</label>
+                  <input id="zip" name="zip" autocomplete="shipping postal-code" placeholder="97201" required>
+                  <span class="error" id="zipError">Please enter your postal code.</span>
+                </div>
+                <div class="field">
+                  <label for="country">Country</label>
+                  <select id="country" name="country" autocomplete="shipping country-name" required>
+                    <option value="United States" selected>United States</option>
+                    <option value="Canada">Canada</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Australia">Australia</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="deliveryHeading">
+              <div class="section-heading">
+                <span class="step" aria-hidden="true">03</span>
+                <h2 id="deliveryHeading">Delivery method</h2>
+              </div>
+              <div class="delivery-options">
+                <label class="delivery-option">
+                  <input type="radio" name="delivery" value="standard" checked>
+                  <span class="delivery-info">
+                    <span class="delivery-name">Standard shipping</span>
+                    <span class="delivery-desc">Arrives in 5–7 business days</span>
+                  </span>
+                  <span class="delivery-price">Free</span>
+                </label>
+                <label class="delivery-option">
+                  <input type="radio" name="delivery" value="express">
+                  <span class="delivery-info">
+                    <span class="delivery-name">Express shipping</span>
+                    <span class="delivery-desc">Arrives in 2–3 business days</span>
+                  </span>
+                  <span class="delivery-price">$12.00</span>
+                </label>
+              </div>
+              <div class="notice">
+                <strong>A little less rush, a little more good.</strong><br>
+                Our standard shipping is complimentary on every order.
+              </div>
+            </section>
+          </div>
+
+          <aside class="panel summary" aria-labelledby="summaryHeading">
+            <h2 id="summaryHeading">Your order</h2>
+
+            <div class="cart-item">
+              <div class="product-art art-1">
+                <svg viewBox="0 0 80 90" role="img" aria-label="Illustration of a natural ceramic vase">
+                  <path d="M32 10h16v12l4 9c8 13 10 36 3 46-6 7-24 7-30 0-7-10-5-33 3-46l4-9z" fill="#b6a38a"/>
+                  <path d="M32 10h16v12H32z" fill="#d3c5ae"/>
+                  <path d="M30 42c7 5 15 5 23 0" fill="none" stroke="#e4d8c4" stroke-width="2"/>
+                  <path d="M36 9h8" stroke="#796d5c" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="product-name">The Everyday Vase</div>
+                <div class="product-meta">Natural stoneware · Sand</div>
+                <div class="qty">Qty: 1</div>
+              </div>
+              <div class="product-price">$48.00</div>
+            </div>
+
+            <div class="cart-item">
+              <div class="product-art art-2">
+                <svg viewBox="0 0 80 90" role="img" aria-label="Illustration of a folded sage linen throw">
+                  <path d="M13 25l50-8 7 45-50 9z" fill="#83917b"/>
+                  <path d="M13 25l12 12 50-8-12-12z" fill="#aab59e"/>
+                  <path d="M25 37l-5 34 50-9-7-45" fill="none" stroke="#d4ddcc" stroke-width="1.5"/>
+                  <path d="M25 37l43-8M27 44l43-8M24 52l45-8" stroke="#697a63" stroke-width="1"/>
+                  <path d="M19 70l-1 5m5-6l-1 6m5-7l-1 6" stroke="#83917b" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="product-name">Soft Linen Throw</div>
+                <div class="product-meta">European linen · Sage</div>
+                <div class="qty">Qty: 1</div>
+              </div>
+              <div class="product-price">$86.00</div>
+            </div>
+
+            <div class="summary-lines" aria-live="polite" aria-atomic="true">
+              <div class="sum-line"><span>Subtotal</span><strong>$134.00</strong></div>
+              <div class="sum-line"><span>Shipping</span><strong id="shippingCost">Free</strong></div>
+              <div class="sum-line"><span>Estimated tax</span><strong>$10.72</strong></div>
+              <div class="sum-line total"><span>Total</span><strong id="grandTotal">$144.72</strong></div>
+              <div class="tax-note">USD · Tax estimated at 8%</div>
+            </div>
+
+            <button class="checkout-btn" type="submit" id="placeOrder">Place my order <span aria-hidden="true">→</span></button>
+            <p class="fine-print">Demo checkout · No payment information required or collected.</p>
+            <div class="trust">
+              <span>✓ Thoughtfully sourced</span>
+              <span>✓ Easy returns</span>
+              <span>✓ Made with care</span>
+            </div>
+          </aside>
+        </div>
+      </form>
+    </div>
+
+    <section class="confirmation" id="confirmation" aria-labelledby="successHeading" tabindex="-1">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7"></path>
+        </svg>
+      </div>
+      <h2 id="successHeading">It's a wrap. Thank you!</h2>
+      <p>Your order has been successfully placed in our demo store. We're so glad you found something you love.</p>
+      <div class="order-number">
+        <small>YOUR ORDER NUMBER</small>
+        <strong id="orderNumber">NP-000000</strong>
+      </div>
+      <div class="confirmation-details">
+        <div>
+          <small>Order total</small>
+          <strong id="confirmedTotal">$144.72</strong>
+        </div>
+        <div>
+          <small>Delivery method</small>
+          <strong id="confirmedDelivery">Standard shipping</strong>
+        </div>
+        <div>
+          <small>Delivering to</small>
+          <strong id="confirmedName">Jane Smith</strong>
+        </div>
+        <div>
+          <small>Email confirmation</small>
+          <strong id="confirmedEmail">jane@example.com</strong>
+        </div>
+      </div>
+      <p><small>This is a fictional order confirmation. No actual purchase or shipment has occurred.</small></p>
+      <button class="back-btn" type="button" id="newOrder">Start a new order</button>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 North & Pine · Thoughtful things for everyday living.
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const form = document.getElementById("checkoutForm");
+      const checkoutContent = document.getElementById("checkoutContent");
+      const confirmation = document.getElementById("confirmation");
+      const shippingCost = document.getElementById("shippingCost");
+      const grandTotal = document.getElementById("grandTotal");
+      const submitButton = document.getElementById("placeOrder");
+
+      const subtotal = 134;
+      const tax = 10.72;
+      const standardShipping = 0;
+      const expressShipping = 12;
+
+      const money = value => "$" + value.toFixed(2);
+
+      function selectedDelivery() {
+        return form.querySelector('input[name="delivery"]:checked').value;
+      }
+
+      function updateTotal() {
+        const express = selectedDelivery() === "express";
+        const shipping = express ? expressShipping : standardShipping;
+        shippingCost.textContent = express ? money(shipping) : "Free";
+        grandTotal.textContent = money(subtotal + tax + shipping);
+      }
+
+      form.querySelectorAll('input[name="delivery"]').forEach(input => {
+        input.addEventListener("change", updateTotal);
+      });
+
+      const validation = {
+        firstName: value => value.trim().length > 0,
+        lastName: value => value.trim().length > 0,
+        email: value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()),
+        address: value => value.trim().length > 0,
+        city: value => value.trim().length > 0,
+        state: value => value.trim().length > 0,
+        zip: value => value.trim().length > 0
+      };
+
+      function validateField(field, show = true) {
+        const check = validation[field.id];
+        if (!check) return true;
+
+        const valid = check(field.value);
+        const error = document.getElementById(field.id + "Error");
+
+        field.setAttribute("aria-invalid", String(!valid));
+        if (error) {
+          error.classList.toggle("visible", show && !valid);
+          if (show && !valid) {
+            field.setAttribute("aria-describedby", error.id);
+          } else {
+            field.removeAttribute("aria-describedby");
+          }
+        }
+        return valid;
+      }
+
+      Object.keys(validation).forEach(id => {
+        const field = document.getElementById(id);
+        field.addEventListener("blur", () => validateField(field));
+        field.addEventListener("input", () => {
+          if (field.getAttribute("aria-invalid") === "true") {
+            validateField(field);
+          }
+        });
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const fields = Object.keys(validation).map(id => document.getElementById(id));
+        const invalidFields = fields.filter(field => !validateField(field));
+
+        if (invalidFields.length) {
+          invalidFields[0].focus();
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Preparing your order…";
+
+        // Simulated local confirmation; no network or payment processing.
+        window.setTimeout(() => {
+          const data = new FormData(form);
+          const express = selectedDelivery() === "express";
+          const total = subtotal + tax + (express ? expressShipping : 0);
+          const orderId = "NP-" + Math.floor(100000 + Math.random() * 900000);
+
+          document.getElementById("orderNumber").textContent = orderId;
+          document.getElementById("confirmedTotal").textContent = money(total);
+          document.getElementById("confirmedDelivery").textContent =
+            express ? "Express shipping" : "Standard shipping";
+          document.getElementById("confirmedName").textContent =
+            data.get("firstName") + " " + data.get("lastName");
+          document.getElementById("confirmedEmail").textContent = data.get("email");
+
+          checkoutContent.classList.add("hidden");
+          confirmation.classList.add("visible");
+          submitButton.disabled = false;
+          submitButton.textContent = "Place my order →";
+
+          confirmation.focus();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 650);
+      });
+
+      document.getElementById("newOrder").addEventListener("click", () => {
+        form.reset();
+        Object.keys(validation).forEach(id => {
+          const field = document.getElementById(id);
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+          const error = document.getElementById(id + "Error");
+          if (error) error.classList.remove("visible");
+        });
+
+        updateTotal();
+        confirmation.classList.remove("visible");
+        checkoutContent.classList.remove("hidden");
+        document.getElementById("firstName").focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      updateTotal();
+    })();
+  </script>
+</body>
+</html>

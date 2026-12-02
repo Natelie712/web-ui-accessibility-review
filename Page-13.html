@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Book a personalized advising appointment with Northstar Advising.">
+  <title>Book an Appointment | Northstar Advising</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7f4;
+      --surface: #ffffff;
+      --ink: #172b29;
+      --muted: #697976;
+      --green: #176b56;
+      --green-dark: #105342;
+      --green-light: #e9f3ee;
+      --border: #dce5df;
+      --gold: #d4a75a;
+      --danger: #b42332;
+      --shadow: 0 16px 50px rgba(29, 56, 45, .07);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    button, input, select { font: inherit; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid #d4a75a;
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      height: 76px;
+      padding: 0 max(24px, calc((100% - 1120px)/2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      font-weight: 750;
+      letter-spacing: -.5px;
+      font-size: 19px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-size: 19px;
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      width: min(1060px, calc(100% - 40px));
+      margin: 52px auto 80px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 37px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow:before, .eyebrow:after {
+      content: "";
+      width: 19px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 12px 0 9px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      font-size: clamp(34px, 5vw, 49px);
+      line-height: 1.15;
+    }
+
+    .intro p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-card, .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .form-card { padding: 30px; }
+    .side-card { padding: 25px; }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 21px;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step h2 {
+      font-size: 17px;
+      letter-spacing: -.3px;
+      margin: 0;
+    }
+
+    .step-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #edf0ed;
+      margin: 28px 0;
+    }
+
+    .field { margin-bottom: 19px; }
+
+    label, .field-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #293b36;
+      font-weight: 650;
+      font-size: 13px;
+    }
+
+    .required { color: var(--green); }
+
+    select, input {
+      display: block;
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid #cfdad3;
+      border-radius: 9px;
+      transition: border-color .18s, box-shadow .18s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23,107,86,.12);
+    }
+
+    input::placeholder { color: #84918d; }
+
+    .field-hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .service-option {
+      position: relative;
+    }
+
+    .service-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .service-option label {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      min-height: 93px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      transition: .18s;
+    }
+
+    .service-option label:hover { border-color: #86ad9c; }
+
+    .service-option input:checked + label {
+      background: #f0f7f3;
+      border: 2px solid var(--green);
+      padding: 13px;
+    }
+
+    .service-option input:focus-visible + label {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .service-icon { font-size: 20px; margin-bottom: 5px; }
+    .service-name { font-size: 13px; font-weight: 750; }
+    .service-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .date-wrap {
+      position: relative;
+    }
+
+    input[type="date"] { cursor: pointer; }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .slot {
+      min-height: 43px;
+      border: 1px solid #d4dfd8;
+      border-radius: 8px;
+      background: white;
+      color: #344840;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .15s;
+    }
+
+    .slot:hover:not(:disabled) {
+      border-color: var(--green);
+      background: #f5faf7;
+    }
+
+    .slot[aria-pressed="true"] {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .slot:disabled {
+      color: #a2aaa6;
+      background: #f5f6f5;
+      border-color: #e8ece9;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .empty-slots {
+      grid-column: 1/-1;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px;
+      background: #f7f9f7;
+      border-radius: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .contact-grid .field { margin-bottom: 0; }
+
+    .error {
+      display: none;
+      margin-top: 6px;
+      color: var(--danger);
+      font-size: 12px;
+    }
+
+    .invalid input, .invalid select {
+      border-color: var(--danger);
+    }
+
+    .invalid .error { display: block; }
+
+    .submit-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 53px;
+      margin-top: 27px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .submit-btn:hover { background: var(--green-dark); }
+    .submit-btn:active { transform: scale(.99); }
+
+    .privacy-note {
+      text-align: center;
+      margin: 12px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .side-card h2 {
+      margin: 0 0 19px;
+      font-size: 17px;
+      letter-spacing: -.3px;
+    }
+
+    .advisor {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #edf0ed;
+    }
+
+    .avatar {
+      height: 48px;
+      width: 48px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e9f0e9;
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: 21px;
+    }
+
+    .advisor strong { display: block; font-size: 13px; }
+    .advisor span { color: var(--muted); font-size: 11px; }
+
+    .benefits {
+      padding: 18px 0 4px;
+      list-style: none;
+      margin: 0;
+    }
+
+    .benefits li {
+      display: flex;
+      gap: 10px;
+      margin: 0 0 15px;
+      font-size: 12px;
+      color: #4c5d55;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .help-box {
+      margin-top: 19px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f4f7f3;
+    }
+
+    .help-box strong { font-size: 12px; }
+    .help-box p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 27px;
+    }
+
+    .progress-line {
+      height: 3px;
+      width: 44px;
+      border-radius: 4px;
+      background: #dce7df;
+    }
+
+    .progress-line.active { background: var(--green); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 0 20px 28px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(17,38,30,.55);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .confirmation {
+      width: min(470px, 100%);
+      background: white;
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.2);
+      text-align: center;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .success-icon {
+      height: 62px;
+      width: 62px;
+      margin: 0 auto 17px;
+      border-radius: 50%;
+      background: #e7f4eb;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 29px;
+    }
+
+    .confirmation h2 {
+      font-family: Georgia, serif;
+      font-weight: 500;
+      font-size: 30px;
+      margin: 0 0 7px;
+    }
+
+    .confirmation > p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 22px;
+    }
+
+    .appointment-summary {
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 17px;
+      background: #fafcf9;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e9eeea;
+      font-size: 12px;
+    }
+
+    .summary-row:last-child { border: 0; }
+    .summary-row span { color: var(--muted); }
+    .summary-row strong { text-align: right; }
+
+    .confirmation .submit-btn { margin-top: 20px; }
+    .secondary-btn {
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      padding: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      main { margin-top: 34px; width: min(570px, calc(100% - 28px)); }
+      .booking-layout { grid-template-columns: 1fr; }
+      .side-card { order: 2; }
+      .form-card { padding: 22px 19px; }
+      .topbar { padding: 0 18px; height: 65px; }
+      .top-note { font-size: 11px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 0; }
+      .contact-grid .field { margin-bottom: 17px; }
+    }
+
+    @media (max-width: 380px) {
+      .service-grid { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: repeat(2, 1fr); }
+      .form-card { padding: 18px 14px; }
+      .top-note { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#main" style="text-decoration:none;color:inherit" aria-label="Northstar Advising home">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>northstar<span style="color:var(--green);font-weight:450">.</span></span>
+    </a>
+    <div class="top-note">Thoughtful guidance. Your next step.</div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Your journey starts here</div>
+      <h1 id="page-title">Let's find your direction.</h1>
+      <p>Book a one-on-one session with an advisor who gets you.</p>
+      <div class="progress" aria-label="Booking progress: Step 1 of 2">
+        <span class="progress-line active"></span>
+        <span class="progress-line"></span>
+      </div>
+    </section>
+
+    <div class="booking-layout">
+      <form class="form-card" id="bookingForm" novalidate>
+        <section aria-labelledby="service-heading">
+          <div class="step">
+            <span class="step-number" aria-hidden="true">01</span>
+            <div>
+              <h2 id="service-heading">Choose your session</h2>
+              <div class="step-subtitle">What would you like guidance with?</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="service-label">Select a service <span class="required">*</span></span>
+            <div class="service-grid" role="radiogroup" aria-labelledby="service-label">
+              <div class="service-option">
+                <input type="radio" name="service" id="career" value="Career Guidance" data-duration="45 min" checked>
+                <label for="career">
+                  <span class="service-icon" aria-hidden="true">✧</span>
+                  <span class="service-name">Career guidance</span>
+                  <span class="service-time">45 minutes · $0</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" name="service" id="academic" value="Academic Planning" data-duration="30 min">
+                <label for="academic">
+                  <span class="service-icon" aria-hidden="true">▤</span>
+                  <span class="service-name">Academic planning</span>
+                  <span class="service-time">30 minutes · $0</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" name="service" id="personal" value="Personal Development" data-duration="60 min">
+                <label for="personal">
+                  <span class="service-icon" aria-hidden="true">◎</span>
+                  <span class="service-name">Personal development</span>
+                  <span class="service-time">60 minutes · $0</span>
+                </label>
+              </div>
+              <div class="service-option">
+                <input type="radio" name="service" id="quick" value="Quick Consultation" data-duration="15 min">
+                <label for="quick">
+                  <span class="service-icon" aria-hidden="true">⌁</span>
+                  <span class="service-name">Quick consultation</span>
+                  <span class="service-time">15 minutes · $0</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section aria-labelledby="schedule-heading">
+          <div class="step">
+            <span class="step-number" aria-hidden="true">02</span>
+            <div>
+              <h2 id="schedule-heading">Pick a date & time</h2>
+              <div class="step-subtitle">Choose a time that works for you.</div>
+            </div>
+          </div>
+
+          <div class="field" id="dateField">
+            <label for="appointmentDate">Appointment date <span class="required">*</span></label>
+            <div class="date-wrap">
+              <input type="date" id="appointmentDate" name="date" required>
+            </div>
+            <div class="field-hint">Monday – Friday · All times in Mountain Time (MT)</div>
+            <div class="error" id="dateError">Please select a valid appointment date.</div>
+          </div>
+
+          <div class="field" id="slotField">
+            <span class="field-label" id="slot-label">Available time slots <span class="required">*</span></span>
+            <div class="slots" id="slots" role="group" aria-labelledby="slot-label">
+              <div class="empty-slots">Select a date to see available appointments.</div>
+            </div>
+            <div class="error" id="slotError">Please choose an available time slot.</div>
+          </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section aria-labelledby="contact-heading">
+          <div class="step">
+            <span class="step-number" aria-hidden="true">03</span>
+            <div>
+              <h2 id="contact-heading">Your details</h2>
+              <div class="step-subtitle">So we know who we're meeting with.</div>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="field" id="nameField">
+              <label for="fullName">Full name <span class="required">*</span></label>
+              <input type="text" id="fullName" name="name" placeholder="e.g. Alex Morgan" autocomplete="name" required maxlength="100" aria-describedby="nameError">
+              <div class="error" id="nameError">Please enter your name.</div>
+            </div>
+            <div class="field" id="emailField">
+              <label for="email">Email address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="254" aria-describedby="emailError">
+              <div class="error" id="emailError">Please enter a valid email address.</div>
+            </div>
+          </div>
+        </section>
+
+        <button type="submit" class="submit-btn">
+          Confirm appointment <span aria-hidden="true">→</span>
+        </button>
+        <p class="privacy-note">Your information is only used for this demo booking.</p>
+      </form>
+
+      <aside class="side-card" aria-labelledby="about-heading">
+        <h2 id="about-heading">A little about us</h2>
+        <div class="advisor">
+          <div class="avatar" aria-hidden="true">N</div>
+          <div>
+            <strong>Northstar Advising</strong>
+            <span>Your personal growth partners</span>
+          </div>
+        </div>
+
+        <ul class="benefits">
+          <li><span class="check" aria-hidden="true">✓</span><span>Personalized, one-on-one guidance</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Friendly and experienced advisors</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>A relaxed, judgment-free conversation</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Practical next steps you can act on</span></li>
+        </ul>
+
+        <div class="help-box">
+          <strong>Need a little help?</strong>
+          <p>Not sure which session is right for you? Start with Career Guidance. We'll help you find the right direction.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Northstar Advising · A fictional appointment booking experience
+  </footer>
+
+  <div class="modal-backdrop" id="confirmationModal" role="presentation">
+    <section class="confirmation" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle" aria-describedby="confirmationDescription">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 id="confirmationTitle">You're all set!</h2>
+      <p id="confirmationDescription">Your appointment has been successfully booked in this demo.</p>
+      <div class="appointment-summary" aria-label="Appointment details">
+        <div class="summary-row"><span>Booking reference</span><strong id="summaryRef"></strong></div>
+        <div class="summary-row"><span>Service</span><strong id="summaryService"></strong></div>
+        <div class="summary-row"><span>Date</span><strong id="summaryDate"></strong></div>
+        <div class="summary-row"><span>Time</span><strong id="summaryTime"></strong></div>
+        <div class="summary-row"><span>Duration</span><strong id="summaryDuration"></strong></div>
+        <div class="summary-row"><span>Name</span><strong id="summaryName"></strong></div>
+        <div class="summary-row"><span>Email</span><strong id="summaryEmail"></strong></div>
+      </div>
+      <button type="button" class="submit-btn" id="doneButton">Done</button>
+      <button type="button" class="secondary-btn" id="anotherButton">Book another appointment</button>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('bookingForm');
+      const dateInput = document.getElementById('appointmentDate');
+      const slotsContainer = document.getElementById('slots');
+      const modal = document.getElementById('confirmationModal');
+      const doneButton = document.getElementById('doneButton');
+      const anotherButton = document.getElementById('anotherButton');
+
+      let selectedTime = '';
+      let previousFocus = null;
+
+      const times = [
+        '9:00 AM', '9:30 AM', '10:00 AM',
+        '10:30 AM', '11:00 AM', '11:30 AM',
+        '1:00 PM', '1:30 PM', '2:00 PM',
+        '2:30 PM', '3:00 PM', '3:30 PM'
+      ];
+
+      const pad = n => String(n).padStart(2, '0');
+      const localDateString = date =>
+        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+
+      const today = new Date();
+      const todayString = localDateString(today);
+      const maxDate = new Date(today);
+      maxDate.setDate(maxDate.getDate() + 60);
+
+      dateInput.min = todayString;
+      dateInput.max = localDateString(maxDate);
+
+      function isWeekend(dateString) {
+        const day = new Date(dateString + 'T12:00:00').getDay();
+        return day === 0 || day === 6;
+      }
+
+      function renderSlots() {
+        selectedTime = '';
+        slotsContainer.replaceChildren();
+
+        if (!dateInput.value) {
+          showEmpty('Select a date to see available appointments.');
+          return;
+        }
+
+        if (isWeekend(dateInput.value)) {
+          showEmpty('Our advisors are available Monday through Friday. Please choose a weekday.');
+          return;
+        }
+
+        const chosenDate = new Date(dateInput.value + 'T12:00:00');
+        const isToday = dateInput.value === todayString;
+
+        const availableTimes = times.filter((time, index) => {
+          if (!isToday) return true;
+
+          const [clock, period] = time.split(' ');
+          let [hours, minutes] = clock.split(':').map(Number);
+          if (period === 'PM' && hours !== 12) hours += 12;
+          if (period === 'AM' && hours === 12) hours = 0;
+
+          const slotDate = new Date(chosenDate);
+          slotDate.setHours(hours, minutes, 0, 0);
+
+          // Simulated availability: some slots are already booked.
+          return slotDate.getTime() > Date.now() &&
+            (index + chosenDate.getDate()) % 5 !== 0;
+        });
+
+        if (!availableTimes.length) {
+          showEmpty('No times remain for this date. Please choose another weekday.');
+          return;
+        }
+
+        availableTimes.forEach(time => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'slot';
+          button.textContent = time;
+          button.setAttribute('aria-pressed', 'false');
+          button.addEventListener('click', () => {
+            selectedTime = time;
+            slotsContainer.querySelectorAll('.slot').forEach(slot => {
+              const active = slot === button;
+              slot.setAttribute('aria-pressed', String(active));
+            });
+            clearError('slotField');
+          });
+          slotsContainer.appendChild(button);
+        });
+      }
+
+      function showEmpty(message) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-slots';
+        empty.textContent = message;
+        empty.setAttribute('role', 'status');
+        slotsContainer.appendChild(empty);
+      }
+
+      dateInput.addEventListener('change', () => {
+        clearError('dateField');
+        clearError('slotField');
+        renderSlots();
+      });
+
+      function clearError(fieldId) {
+        const field = document.getElementById(fieldId);
+        if (field) {
+          field.classList.remove('invalid');
+          field.querySelectorAll('[aria-invalid="true"]').forEach(input => {
+            input.removeAttribute('aria-invalid');
+          });
+        }
+      }
+
+      function setError(fieldId, inputId) {
+        const field = document.getElementById(fieldId);
+        field.classList.add('invalid');
+        const input = inputId && document.getElementById(inputId);
+        if (input) input.setAttribute('aria-invalid', 'true');
+      }
+
+      ['fullName', 'email'].forEach(id => {
+        const input = document.getElementById(id);
+        input.addEventListener('input', () => {
+          clearError(id === 'fullName' ? 'nameField' : 'emailField');
+        });
+      });
+
+      function formatDate(dateString) {
+        const date = new Date(dateString + 'T12:00:00');
+        return new Intl.DateTimeFormat('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        }).format(date);
+      }
+
+      function getDuration() {
+        return document.querySelector('input[name="service"]:checked').dataset.duration;
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        ['dateField', 'slotField', 'nameField', 'emailField'].forEach(clearError);
+
+        const name = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        let firstInvalid = null;
+
+        if (!dateInput.value || dateInput.value < todayString ||
+            dateInput.value > localDateString(maxDate) || isWeekend(dateInput.value)) {
+          setError('dateField', 'appointmentDate');
+          firstInvalid = dateInput;
+        }
+
+        if (!selectedTime) {
+          setError('slotField');
+          if (!firstInvalid) firstInvalid = slotsContainer.querySelector('button');
+        }
+
+        if (!name.value.trim()) {
+          setError('nameField', 'fullName');
+          if (!firstInvalid) firstInvalid = name;
+        }
+
+        if (!email.value.trim() ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+          setError('emailField', 'email');
+          if (!firstInvalid) firstInvalid = email;
+        }
+
+        if (firstInvalid) {
+          if (typeof firstInvalid.focus === 'function') firstInvalid.focus();
+          else dateInput.focus();
+          return;
+        }
+
+        const service = document.querySelector('input[name="service"]:checked');
+
+        document.getElementById('summaryRef').textContent =
+          'NS-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        document.getElementById('summaryService').textContent = service.value;
+        document.getElementById('summaryDate').textContent = formatDate(dateInput.value);
+        document.getElementById('summaryTime').textContent = selectedTime + ' MT';
+        document.getElementById('summaryDuration').textContent = getDuration();
+        document.getElementById('summaryName').textContent = name.value.trim();
+        document.getElementById('summaryEmail').textContent = email.value.trim();
+
+        previousFocus = document.activeElement;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        doneButton.focus();
+      });
+
+      function closeModal(reset) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+
+        if (reset) {
+          form.reset();
+          dateInput.value = '';
+          selectedTime = '';
+          renderSlots();
+          ['dateField', 'slotField', 'nameField', 'emailField'].forEach(clearError);
+        }
+
+        if (previousFocus && document.contains(previousFocus)) {
+          previousFocus.focus();
+        }
+      }
+
+      doneButton.addEventListener('click', () => closeModal(false));
+      anotherButton.addEventListener('click', () => closeModal(true));
+
+      modal.addEventListener('click', event => {
+        if (event.target === modal) closeModal(false);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (!modal.classList.contains('open')) return;
+
+        if (event.key === 'Escape') {
+          closeModal(false);
+          return;
+        }
+
+        if (event.key === 'Tab') {
+          const focusable = [doneButton, anotherButton];
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      renderSlots();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Settings — Studio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --surface-alt: #f5f6fa;
+      --text: #202435;
+      --muted: #858ba0;
+      --border: #e9eaf0;
+      --accent: #6758e8;
+      --accent-hover: #5647d5;
+      --accent-soft: #efedff;
+      --success: #16845c;
+      --shadow: 0 8px 30px rgba(33, 38, 65, .045);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141622;
+      --surface: #1d2030;
+      --surface-alt: #272a3b;
+      --text: #f1f1f7;
+      --muted: #a0a4b7;
+      --border: #34374a;
+      --accent: #9588ff;
+      --accent-hover: #a99eff;
+      --accent-soft: #302c50;
+      --success: #60d4a4;
+      --shadow: 0 8px 30px rgba(0, 0, 0, .15);
+    }
+
+    [data-theme="light"] { color-scheme: light; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      transition: background .25s, color .25s;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      min-height: 100vh;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .sidebar {
+      padding: 30px 20px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px;
+      font-weight: 750;
+      font-size: 19px;
+      letter-spacing: -.7px;
+      margin-bottom: 52px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--accent);
+      border-radius: 11px;
+      font-size: 18px;
+    }
+
+    .nav-label {
+      padding: 0 12px;
+      margin-bottom: 12px;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 750;
+      letter-spacing: 1.4px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .nav-icon { width: 19px; text-align: center; font-size: 16px; }
+
+    .sidebar-bottom { margin-top: auto; }
+
+    .help-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 24px;
+    }
+
+    .help-card strong { display: block; margin-bottom: 6px; }
+    .help-card p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 12px; }
+
+    .help-link { color: var(--accent); font-size: 12px; font-weight: 700; }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 5px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #e9d9ff;
+      color: #6841a3;
+      font-weight: 750;
+      flex-shrink: 0;
+    }
+
+    .user-info { min-width: 0; flex: 1; }
+    .user-info strong { display: block; font-size: 12px; }
+    .user-info span { color: var(--muted); font-size: 11px; }
+
+    main { padding: 35px 6%; min-width: 0; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 38px;
+    }
+
+    .breadcrumb { color: var(--muted); font-size: 12px; }
+    .breadcrumb span { color: var(--text); font-weight: 650; }
+
+    .top-actions { display: flex; align-items: center; gap: 16px; }
+    .icon-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      width: 37px;
+      height: 37px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .page-heading { margin-bottom: 29px; }
+    .page-heading h1 {
+      font-size: clamp(25px, 3vw, 32px);
+      letter-spacing: -1.1px;
+      margin: 0 0 8px;
+    }
+    .page-heading p { color: var(--muted); margin: 0; font-size: 13px; }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 650px);
+      gap: 27px;
+      align-items: start;
+    }
+
+    .section-nav {
+      position: sticky;
+      top: 25px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .section-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-nav a.selected {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .settings-content { min-width: 0; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      margin-bottom: 17px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px 23px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 { font-size: 14px; margin: 0 0 5px; }
+    .panel-header p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+    .panel-body { padding: 22px 23px; }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+      margin-bottom: 9px;
+    }
+
+    .input {
+      width: 100%;
+      max-width: 380px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field-hint { display: block; color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:first-child { padding-top: 0; }
+    .setting-row:last-child { padding-bottom: 0; border: 0; }
+
+    .setting-copy { min-width: 0; }
+    .setting-copy strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .setting-copy p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    .switch {
+      position: relative;
+      display: inline-flex;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .switch-track {
+      width: 42px;
+      height: 24px;
+      border-radius: 20px;
+      background: var(--border);
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .switch-track::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: white;
+      transition: .2s;
+      box-shadow: 0 1px 3px #0002;
+    }
+
+    .switch input:checked + .switch-track { background: var(--accent); }
+    .switch input:checked + .switch-track::before { transform: translateX(18px); }
+    .switch input:focus-visible + .switch-track { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
+
+    .theme-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .theme-option {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      transition: border .2s, background .2s;
+    }
+
+    .theme-option.active {
+      border: 2px solid var(--accent);
+      padding: 8px;
+      background: var(--accent-soft);
+    }
+
+    .theme-preview {
+      height: 70px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      padding: 9px;
+      display: flex;
+      gap: 5px;
+    }
+
+    .preview-sidebar { width: 20%; border-radius: 3px; }
+    .preview-main { flex: 1; display: grid; align-content: start; gap: 6px; }
+    .preview-line { height: 6px; border-radius: 3px; }
+    .preview-line.short { width: 55%; }
+
+    .light-preview { background: #f2f3f7; }
+    .light-preview .preview-sidebar { background: #dcdfea; }
+    .light-preview .preview-line { background: #c7cbd8; }
+    .dark-preview { background: #252839; }
+    .dark-preview .preview-sidebar { background: #3b3f55; }
+    .dark-preview .preview-line { background: #62677f; }
+    .system-preview { background: linear-gradient(110deg, #f2f3f7 50%, #252839 50%); }
+    .system-preview .preview-sidebar { background: linear-gradient(110deg, #dcdfea 50%, #3b3f55 50%); }
+    .system-preview .preview-line { background: #9297aa; }
+
+    .theme-name { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 650; }
+    .theme-check { color: var(--accent); visibility: hidden; }
+    .theme-option.active .theme-check { visibility: visible; }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0 40px;
+    }
+
+    .actions-right { display: flex; gap: 9px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 17px;
+      font-size: 12px;
+      font-weight: 650;
+      transition: .18s;
+    }
+
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 8px 30px #0002;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: .25s;
+      z-index: 5;
+    }
+
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .toast-icon { color: var(--success); font-size: 17px; }
+
+    .footer-note { font-size: 10px; color: var(--muted); text-align: center; padding-bottom: 20px; }
+
+    @media (min-width: 1250px) {
+      main { padding-left: 8%; padding-right: 8%; }
+    }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 205px minmax(0, 1fr); }
+      .settings-grid { grid-template-columns: 1fr; gap: 12px; }
+      .section-nav { position: static; display: flex; overflow-x: auto; padding-bottom: 8px; }
+      .section-nav a { white-space: nowrap; }
+      main { padding: 28px 4%; }
+    }
+
+    @media (max-width: 600px) {
+      .layout { display: block; }
+      .sidebar {
+        padding: 13px 17px;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand { margin: 0; font-size: 17px; }
+      .brand-icon { width: 31px; height: 31px; }
+      .sidebar > .nav, .sidebar-bottom { display: none; }
+      main { padding: 24px 17px; }
+      .topbar { margin-bottom: 28px; }
+      .page-heading { margin-bottom: 22px; }
+      .panel-header { padding: 17px 17px 14px; }
+      .panel-body { padding: 18px 17px; }
+      .theme-options { gap: 8px; }
+      .theme-preview { height: 54px; }
+      .theme-name { font-size: 10px; }
+      .actions { padding-top: 10px; }
+      .btn { padding: 10px 13px; }
+      .toast { left: 17px; right: 17px; bottom: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✳</div>
+        <span>studio.</span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-item"><span class="nav-icon">▦</span> Overview</div>
+        <div class="nav-item"><span class="nav-icon">◷</span> Activity</div>
+        <div class="nav-item"><span class="nav-icon">▤</span> Projects</div>
+        <div class="nav-item"><span class="nav-icon">♧</span> Team members</div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <strong>Need a hand?</strong>
+          <p>Visit our help center to find answers and helpful guides.</p>
+          <span class="help-link">Explore help center →</span>
+        </div>
+        <div class="user-profile">
+          <div class="avatar" id="sidebarAvatar">JD</div>
+          <div class="user-info">
+            <strong id="sidebarName">Jamie Dawson</strong>
+            <span>Personal workspace</span>
+          </div>
+          <span style="color:var(--muted)">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">Workspace&nbsp; / &nbsp;<span>Settings</span></div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Help">?</button>
+          <button class="icon-button" aria-label="Notifications">♧</button>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <h1>Settings</h1>
+        <p>Manage your account preferences and personalize your experience.</p>
+      </section>
+
+      <div class="settings-grid">
+        <nav class="section-nav" aria-label="Settings sections">
+          <a class="selected" href="#profile">Personal information</a>
+          <a href="#notifications">Notifications</a>
+          <a href="#appearance">Appearance</a>
+        </nav>
+
+        <div class="settings-content">
+          <section class="panel" id="profile">
+            <div class="panel-header">
+              <h2>Personal information</h2>
+              <p>Update the name associated with your account.</p>
+            </div>
+            <div class="panel-body">
+              <label class="field-label" for="displayName">Display name</label>
+              <input class="input" type="text" id="displayName" maxlength="40" value="Jamie Dawson" placeholder="Enter your name">
+              <span class="field-hint">This is how your name will appear across the workspace.</span>
+            </div>
+          </section>
+
+          <section class="panel" id="notifications">
+            <div class="panel-header">
+              <h2>Notifications</h2>
+              <p>Choose what updates you'd like to receive.</p>
+            </div>
+            <div class="panel-body">
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <strong>Email notifications</strong>
+                  <p>Receive important updates and account activity by email.</p>
+                </div>
+                <label class="switch" aria-label="Email notifications">
+                  <input type="checkbox" id="emailNotifications" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <strong>Product updates</strong>
+                  <p>Be the first to hear about new features and improvements.</p>
+                </div>
+                <label class="switch" aria-label="Product updates">
+                  <input type="checkbox" id="productUpdates" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <strong>Weekly digest</strong>
+                  <p>Get a summary of your workspace activity every week.</p>
+                </div>
+                <label class="switch" aria-label="Weekly digest">
+                  <input type="checkbox" id="weeklyDigest">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-copy">
+                  <strong>Security alerts</strong>
+                  <p>Get notified about important changes to account security.</p>
+                </div>
+                <label class="switch" aria-label="Security alerts">
+                  <input type="checkbox" id="securityAlerts" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="appearance">
+            <div class="panel-header">
+              <h2>Appearance</h2>
+              <p>Customize how Studio looks on your device.</p>
+            </div>
+            <div class="panel-body">
+              <span class="field-label">Theme preference</span>
+              <div class="theme-options" role="group" aria-label="Choose theme">
+                <button class="theme-option active" type="button" data-theme-choice="light" aria-pressed="true">
+                  <div class="theme-preview light-preview">
+                    <div class="preview-sidebar"></div>
+                    <div class="preview-main">
+                      <div class="preview-line"></div>
+                      <div class="preview-line short"></div>
+                      <div class="preview-line"></div>
+                    </div>
+                  </div>
+                  <div class="theme-name">Light <span class="theme-check">✓</span></div>
+                </button>
+                <button class="theme-option" type="button" data-theme-choice="dark" aria-pressed="false">
+                  <div class="theme-preview dark-preview">
+                    <div class="preview-sidebar"></div>
+                    <div class="preview-main">
+                      <div class="preview-line"></div>
+                      <div class="preview-line short"></div>
+                      <div class="preview-line"></div>
+                    </div>
+                  </div>
+                  <div class="theme-name">Dark <span class="theme-check">✓</span></div>
+                </button>
+                <button class="theme-option" type="button" data-theme-choice="system" aria-pressed="false">
+                  <div class="theme-preview system-preview">
+                    <div class="preview-sidebar"></div>
+                    <div class="preview-main">
+                      <div class="preview-line"></div>
+                      <div class="preview-line short"></div>
+                      <div class="preview-line"></div>
+                    </div>
+                  </div>
+                  <div class="theme-name">System <span class="theme-check">✓</span></div>
+                </button>
+              </div>
+              <span class="field-hint">System automatically matches your device's appearance preference.</span>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" id="resetBtn">Reset changes</button>
+            <div class="actions-right">
+              <button class="btn btn-secondary" type="button" id="cancelBtn">Cancel</button>
+              <button class="btn btn-primary" type="button" id="saveBtn">Save changes&nbsp; →</button>
+            </div>
+          </div>
+          <div class="footer-note">Your preferences are stored locally in this demo.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon">✓</span>
+    <span id="toastMessage">Changes saved successfully.</span>
+  </div>
+
+  <script>
+    (() => {
+      const defaults = {
+        name: "Jamie Dawson",
+        email: true,
+        products: true,
+        weekly: false,
+        security: true,
+        theme: "light"
+      };
+
+      let saved = { ...defaults };
+      let toastTimer;
+
+      const $ = id => document.getElementById(id);
+
+      const fields = {
+        name: $("displayName"),
+        email: $("emailNotifications"),
+        products: $("productUpdates"),
+        weekly: $("weeklyDigest"),
+        security: $("securityAlerts")
+      };
+
+      function getEffectiveTheme(choice) {
+        if (choice === "system") {
+          return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        return choice;
+      }
+
+      function applyTheme(choice) {
+        document.documentElement.dataset.theme = getEffectiveTheme(choice);
+        document.querySelector('meta[name="theme-color"]').content =
+          getEffectiveTheme(choice) === "dark" ? "#141622" : "#f7f8fc";
+
+        document.querySelectorAll("[data-theme-choice]").forEach(button => {
+          const selected = button.dataset.themeChoice === choice;
+          button.classList.toggle("active", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+      }
+
+      function currentSettings() {
+        return {
+          name: fields.name.value.trim(),
+          email: fields.email.checked,
+          products: fields.products.checked,
+          weekly: fields.weekly.checked,
+          security: fields.security.checked,
+          theme: document.querySelector("[data-theme-choice].active")?.dataset.themeChoice || "light"
+        };
+      }
+
+      function renderSettings(settings) {
+        fields.name.value = settings.name;
+        fields.email.checked = settings.email;
+        fields.products.checked = settings.products;
+        fields.weekly.checked = settings.weekly;
+        fields.security.checked = settings.security;
+        applyTheme(settings.theme);
+      }
+
+      function updateProfile() {
+        const name = fields.name.value.trim() || "Jamie Dawson";
+        $("sidebarName").textContent = name;
+        $("sidebarAvatar").textContent = name.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+      }
+
+      function showToast(message, icon = "✓") {
+        $("toastMessage").textContent = message;
+        $("toastIcon").textContent = icon;
+        $("toast").classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $("toast").classList.remove("visible"), 3000);
+      }
+
+      document.querySelectorAll("[data-theme-choice]").forEach(button => {
+        button.addEventListener("click", () => {
+          applyTheme(button.dataset.themeChoice);
+        });
+      });
+
+      $("saveBtn").addEventListener("click", () => {
+        const settings = currentSettings();
+
+        if (!settings.name) {
+          fields.name.focus();
+          showToast("Please enter a display name.", "!");
+          return;
+        }
+
+        saved = { ...settings };
+        updateProfile();
+        showToast("Your settings have been saved successfully.");
+      });
+
+      $("resetBtn").addEventListener("click", () => {
+        renderSettings(saved);
+        updateProfile();
+        showToast("Settings restored to your last saved version.");
+      });
+
+      $("cancelBtn").addEventListener("click", () => {
+        renderSettings(saved);
+        updateProfile();
+        showToast("Unsaved changes have been discarded.");
+      });
+
+      fields.name.addEventListener("input", updateProfile);
+
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        if (document.querySelector("[data-theme-choice].active")?.dataset.themeChoice === "system") {
+          applyTheme("system");
+        }
+      });
+
+      renderSettings(saved);
+      updateProfile();
+    })();
+  </script>
+</body>
+</html>
