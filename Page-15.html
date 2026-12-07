@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Service Feedback — Customer Survey</title>
+  <style>
+    :root {
+      --primary: #6558e8;
+      --primary-dark: #5144d2;
+      --primary-light: #f0efff;
+      --ink: #202238;
+      --muted: #777b91;
+      --border: #e8e9f0;
+      --surface: #ffffff;
+      --background: #f6f7fb;
+      --green: #16845c;
+      --radius: 18px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(113, 99, 239, .09), transparent 38%),
+        radial-gradient(ellipse at 90% 90%, rgba(91, 172, 196, .08), transparent 35%),
+        var(--background);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, textarea { font: inherit; }
+
+    .page {
+      min-height: 100vh;
+      padding: 32px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 45px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: -.5px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 5px 13px #6558e83c;
+    }
+
+    .secure-label {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .secure-label svg { color: var(--green); }
+
+    .layout {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .intro {
+      padding: 27px 8px;
+      position: sticky;
+      top: 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 21px;
+    }
+
+    .eyebrow span {
+      width: 7px;
+      height: 7px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(34px, 4vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin: 0 0 18px;
+      font-weight: 780;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .intro-copy {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+      max-width: 270px;
+    }
+
+    .time-card {
+      margin-top: 35px;
+      padding: 17px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 5px 20px #20223808;
+    }
+
+    .time-icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 19px;
+    }
+
+    .time-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .time-card small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .trust {
+      margin-top: 25px;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .avatars { display: flex; padding-left: 5px; }
+    .avatar {
+      width: 25px;
+      height: 25px;
+      border: 2px solid var(--background);
+      margin-left: -5px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      background: #e8e2ff;
+    }
+    .avatar:nth-child(2) { background: #fce7d8; }
+    .avatar:nth-child(3) { background: #d9eee6; }
+
+    .survey-card {
+      background: var(--surface);
+      border: 1px solid #e9eaf1;
+      border-radius: 21px;
+      box-shadow: 0 15px 55px #26244a0c;
+      overflow: hidden;
+    }
+
+    .card-top {
+      padding: 23px 34px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-top strong { font-size: 13px; }
+
+    .step {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress {
+      height: 3px;
+      background: #eeedf8;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+    }
+
+    form { padding: 31px 34px 30px; }
+
+    .section { margin-bottom: 29px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .number {
+      width: 25px;
+      height: 25px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 15px;
+      letter-spacing: -.25px;
+      margin: 0;
+      font-weight: 750;
+    }
+
+    .required {
+      color: #e15b67;
+      font-size: 12px;
+      margin-left: 2px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 17px 35px;
+      line-height: 1.6;
+    }
+
+    .rating-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .rating-option {
+      position: relative;
+      min-width: 0;
+    }
+
+    .rating-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rating-option label {
+      display: flex;
+      min-height: 94px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: .18s ease;
+      background: white;
+    }
+
+    .rating-option label:hover {
+      border-color: #bcb5ff;
+      background: #faf9ff;
+      transform: translateY(-2px);
+    }
+
+    .rating-option input:checked + label {
+      background: var(--primary-light);
+      border: 2px solid var(--primary);
+      box-shadow: 0 3px 12px #6558e817;
+    }
+
+    .rating-option input:focus-visible + label {
+      outline: 3px solid #a8a0ff;
+      outline-offset: 3px;
+    }
+
+    .rating-emoji {
+      font-size: 26px;
+      line-height: 1;
+      filter: grayscale(.15);
+    }
+
+    .rating-name {
+      font-size: 10px;
+      font-weight: 650;
+      color: #64677c;
+      text-align: center;
+    }
+
+    .rating-option input:checked + label .rating-name {
+      color: var(--primary-dark);
+    }
+
+    .rating-feedback {
+      min-height: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--primary);
+      margin-top: 11px;
+      font-weight: 600;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .topic {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #4c5065;
+      font-weight: 550;
+      transition: .18s ease;
+    }
+
+    .topic:hover {
+      background: #faf9ff;
+      border-color: #c8c1ff;
+    }
+
+    .topic:has(input:checked) {
+      background: #f5f3ff;
+      border-color: #aaa1fa;
+      color: #5144c9;
+    }
+
+    .topic input {
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      flex-shrink: 0;
+      border: 1.5px solid #c9cad6;
+      border-radius: 5px;
+      background: white;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .topic input:checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .topic input:checked::after {
+      content: "✓";
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .topic input:focus-visible {
+      outline: 3px solid #c9c4ff;
+      outline-offset: 2px;
+    }
+
+    .textarea-wrap { position: relative; }
+
+    textarea {
+      width: 100%;
+      min-height: 116px;
+      padding: 14px 15px 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      resize: vertical;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.65;
+      transition: .2s;
+      background: #fdfdff;
+    }
+
+    textarea::placeholder { color: #a4a6b4; }
+
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px #6558e815;
+      background: white;
+    }
+
+    .char-count {
+      position: absolute;
+      bottom: 10px;
+      right: 13px;
+      color: #a0a2b0;
+      font-size: 10px;
+    }
+
+    .form-error {
+      display: none;
+      margin: 13px 0 0;
+      color: #c53c4a;
+      background: #fff2f3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .form-error.visible { display: block; }
+
+    .submit-area {
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--primary);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 15px #6558e832;
+      transition: .2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 8px 20px #6558e84b;
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    .submit-btn:focus-visible {
+      outline: 3px solid #b9b2ff;
+      outline-offset: 3px;
+    }
+
+    .privacy {
+      text-align: center;
+      color: #999bab;
+      font-size: 10px;
+      margin: 14px 0 0;
+      line-height: 1.6;
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 60px 35px 65px;
+      animation: fadeUp .45s ease;
+    }
+
+    .success.visible { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      background: #e6f7ef;
+      color: #16845c;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+    }
+
+    .success h2 {
+      font-size: 27px;
+      letter-spacing: -.8px;
+      margin-bottom: 12px;
+    }
+
+    .success p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 360px;
+      margin: 0 auto 25px;
+    }
+
+    .summary {
+      background: #f7f7fc;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 0 auto 25px;
+      max-width: 350px;
+      text-align: left;
+      font-size: 12px;
+      color: #65697e;
+    }
+
+    .summary strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .reset-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 0;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { background: #e6e3ff; }
+
+    footer {
+      max-width: 1040px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      color: #999bab;
+      font-size: 10px;
+      margin-top: 35px;
+    }
+
+    @media(max-width: 760px) {
+      .page { padding: 22px 16px 32px; }
+      .topbar { margin-bottom: 25px; }
+      .layout { grid-template-columns: 1fr; gap: 15px; }
+      .intro { position: static; padding: 10px 3px 15px; }
+      .intro h1 { font-size: 35px; margin-bottom: 10px; }
+      .intro-copy { max-width: 440px; font-size: 13px; }
+      .eyebrow { margin-bottom: 12px; }
+      .time-card, .trust { display: none; }
+      .survey-card { border-radius: 16px; }
+      footer { margin-top: 25px; }
+    }
+
+    @media(max-width: 480px) {
+      .secure-label { font-size: 0; gap: 0; }
+      .secure-label svg { width: 20px; height: 20px; }
+      .card-top { padding: 19px 20px; }
+      form { padding: 25px 19px; }
+      .rating-options { gap: 6px; }
+      .rating-option label { min-height: 79px; border-radius: 10px; gap: 7px; }
+      .rating-emoji { font-size: 22px; }
+      .rating-name { font-size: 9px; }
+      .topics { grid-template-columns: 1fr; gap: 8px; }
+      .topic { padding: 12px; }
+      .section { margin-bottom: 25px; }
+      .success { padding: 48px 20px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✳</div>
+        <span>Brightside<span style="color:var(--primary)">.</span></span>
+      </div>
+      <div class="secure-label">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="10" width="16" height="11" rx="2"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        </svg>
+        Your feedback is private
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="intro">
+        <div class="eyebrow"><span></span> YOUR VOICE MATTERS</div>
+        <h1>Help us get <em>better.</em></h1>
+        <p class="intro-copy">
+          Great experiences start with listening. We'd love to hear about your recent experience with our service.
+        </p>
+
+        <div class="time-card">
+          <div class="time-icon">◷</div>
+          <div>
+            <strong>Just 2 minutes</strong>
+            <small>Quick, simple and meaningful</small>
+          </div>
+        </div>
+
+        <div class="trust">
+          <div class="avatars">
+            <span class="avatar">😊</span>
+            <span class="avatar">🙂</span>
+            <span class="avatar">✨</span>
+          </div>
+          <span>Helping us improve every day</span>
+        </div>
+      </aside>
+
+      <section class="survey-card" aria-label="Service satisfaction survey">
+        <div class="card-top">
+          <strong>Service feedback</strong>
+          <span class="step">YOUR EXPERIENCE · 01 / 01</span>
+        </div>
+        <div class="progress"><div class="progress-fill"></div></div>
+
+        <form id="surveyForm" novalidate>
+          <section class="section">
+            <div class="section-heading">
+              <span class="number">01</span>
+              <h2>How was your overall experience?<span class="required">*</span></h2>
+            </div>
+            <p class="hint">Choose the rating that best describes your experience.</p>
+
+            <div class="rating-options" role="radiogroup" aria-label="Overall experience rating">
+              <div class="rating-option">
+                <input type="radio" name="rating" id="rating1" value="1" required>
+                <label for="rating1">
+                  <span class="rating-emoji">😞</span>
+                  <span class="rating-name">Poor</span>
+                </label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" name="rating" id="rating2" value="2">
+                <label for="rating2">
+                  <span class="rating-emoji">🙁</span>
+                  <span class="rating-name">Fair</span>
+                </label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" name="rating" id="rating3" value="3">
+                <label for="rating3">
+                  <span class="rating-emoji">😐</span>
+                  <span class="rating-name">Good</span>
+                </label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" name="rating" id="rating4" value="4">
+                <label for="rating4">
+                  <span class="rating-emoji">🙂</span>
+                  <span class="rating-name">Great</span>
+                </label>
+              </div>
+              <div class="rating-option">
+                <input type="radio" name="rating" id="rating5" value="5">
+                <label for="rating5">
+                  <span class="rating-emoji">🤩</span>
+                  <span class="rating-name">Amazing</span>
+                </label>
+              </div>
+            </div>
+            <div class="rating-feedback" id="ratingFeedback" aria-live="polite">Select a rating to get started</div>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <span class="number">02</span>
+              <h2>What stood out to you?</h2>
+            </div>
+            <p class="hint">Select all the areas that apply to your experience.</p>
+
+            <div class="topics">
+              <label class="topic">
+                <input type="checkbox" name="topics" value="Customer support">
+                <span>💬</span> Customer support
+              </label>
+              <label class="topic">
+                <input type="checkbox" name="topics" value="Response time">
+                <span>⚡</span> Response time
+              </label>
+              <label class="topic">
+                <input type="checkbox" name="topics" value="Ease of use">
+                <span>✨</span> Ease of use
+              </label>
+              <label class="topic">
+                <input type="checkbox" name="topics" value="Product quality">
+                <span>💎</span> Product quality
+              </label>
+              <label class="topic">
+                <input type="checkbox" name="topics" value="Communication">
+                <span>📣</span> Communication
+              </label>
+              <label class="topic">
+                <input type="checkbox" name="topics" value="Value for money">
+                <span>🎯</span> Value for money
+              </label>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-heading">
+              <span class="number">03</span>
+              <h2>Anything else on your mind?</h2>
+              <span style="font-size:10px;color:var(--muted);margin-left:auto">OPTIONAL</span>
+            </div>
+            <p class="hint">Share a suggestion, a highlight, or anything we could do better.</p>
+
+            <div class="textarea-wrap">
+              <textarea
+                id="comment"
+                name="comment"
+                maxlength="500"
+                placeholder="We'd love to hear your thoughts..."
+                aria-label="Additional comments"
+              ></textarea>
+              <span class="char-count"><span id="charCount">0</span>/500</span>
+            </div>
+          </section>
+
+          <div class="form-error" id="formError" role="alert">
+            Please select a rating before submitting your feedback.
+          </div>
+
+          <div class="submit-area">
+            <button class="submit-btn" type="submit">
+              Submit feedback <span aria-hidden="true">→</span>
+            </button>
+            <p class="privacy">🔒 Your responses are used only to improve our service.</p>
+          </div>
+        </form>
+
+        <div class="success" id="successMessage" role="status" aria-live="polite">
+          <div class="success-icon">✓</div>
+          <h2>Thank you for sharing!</h2>
+          <p>Your feedback means a lot to us. Every response helps us make the experience a little better.</p>
+          <div class="summary" id="responseSummary">
+            <strong>Your feedback summary</strong>
+            <span id="summaryText"></span>
+          </div>
+          <button type="button" class="reset-btn" id="resetButton">Submit another response ↗</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Brightside. Made better, together.</span>
+      <span>A little feedback goes a long way. ✨</span>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('surveyForm');
+    const feedback = document.getElementById('ratingFeedback');
+    const error = document.getElementById('formError');
+    const comment = document.getElementById('comment');
+    const charCount = document.getElementById('charCount');
+    const success = document.getElementById('successMessage');
+
+    const ratingMessages = {
+      1: 'We’re sorry. We’d love to understand what went wrong.',
+      2: 'Thanks for being honest. There’s room for improvement.',
+      3: 'Thanks! We’re glad things went reasonably well.',
+      4: 'Wonderful! We’re happy you had a great experience.',
+      5: 'Amazing! We’re thrilled we made your day! 🎉'
+    };
+
+    document.querySelectorAll('input[name="rating"]').forEach(input => {
+      input.addEventListener('change', () => {
+        feedback.textContent = ratingMessages[input.value];
+        error.classList.remove('visible');
+      });
+    });
+
+    comment.addEventListener('input', () => {
+      charCount.textContent = comment.value.length;
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const selectedRating = form.querySelector('input[name="rating"]:checked');
+
+      if (!selectedRating) {
+        error.classList.add('visible');
+        feedback.textContent = 'Please choose a rating to continue.';
+        form.querySelector('input[name="rating"]').focus();
+        return;
+      }
+
+      error.classList.remove('visible');
+
+      const topics = [...form.querySelectorAll('input[name="topics"]:checked')]
+        .map(input => input.value);
+
+      const selected = Number(selectedRating.value);
+      const ratingLabel = ['Poor', 'Fair', 'Good', 'Great', 'Amazing'][selected - 1];
+
+      const summary = document.getElementById('summaryText');
+      summary.textContent =
+        'Rating: ' + '★'.repeat(selected) + ' (' + ratingLabel + ')' +
+        (topics.length ? ' · Topics: ' + topics.join(', ') : ' · No topics selected') +
+        (comment.value.trim() ? ' · Comment received' : '');
+
+      form.style.display = 'none';
+      document.querySelector('.card-top').style.display = 'none';
+      document.querySelector('.progress').style.display = 'none';
+      success.classList.add('visible');
+
+      document.getElementById('successMessage').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    });
+
+    document.getElementById('resetButton').addEventListener('click', () => {
+      form.reset();
+      form.style.display = '';
+      document.querySelector('.card-top').style.display = '';
+      document.querySelector('.progress').style.display = '';
+      success.classList.remove('visible');
+      feedback.textContent = 'Select a rating to get started';
+      charCount.textContent = '0';
+      error.classList.remove('visible');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
